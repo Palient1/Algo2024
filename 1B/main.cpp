@@ -38,9 +38,9 @@ class AverageNoise {
 };
 
 int main() {
-  const int precision = 6;
+  const int kPrecision = 6;
 
-  std::cout << std::fixed << std::setprecision(precision);
+  std::cout << std::fixed << std::setprecision(kPrecision);
 
   uint32_t num_amount;
   std::cin >> num_amount;
