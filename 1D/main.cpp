@@ -18,7 +18,8 @@ bool IsEnough(const std::vector<int64_t>& vec, const uint32_t& length,
   return false;
 }
 
-uint64_t MaxDistance(const std::vector<int64_t>& vec, const uint32_t& required_amount) {
+uint64_t MaxDistance(const std::vector<int64_t>& vec,
+                     const uint32_t& required_amount) {
   uint64_t left = 0;
   uint64_t right = vec[vec.size() - 1] - vec[0] + 1;
   uint64_t mid;
@@ -30,7 +31,9 @@ uint64_t MaxDistance(const std::vector<int64_t>& vec, const uint32_t& required_a
       right = mid;
     }
   }
-  if (IsEnough(vec, right, required_amount)) { return right; }
+  if (IsEnough(vec, right, required_amount)) {
+    return right;
+  }
   return left;
 }
 
