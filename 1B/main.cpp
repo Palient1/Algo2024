@@ -1,0 +1,64 @@
+#include <iostream>
+#include <vector>
+#include <cmath>
+#include <cstdint>
+#include <iomanip>
+
+class AverageNoise {
+ private:
+  std::vector<double> logs_;
+  std::vector<double> prefixSum_;
+
+  static std::vector<double> log_(const std::vector<double>& vec) {
+    std::vector<double> res(vec.size());
+    for (size_t i = 0; i < res.size(); ++i) {
+      res[i] = log(vec[i]);
+    }
+    return res;
+  }
+
+  static std::vector<double> prefixSum_(const std::vector<double>& vec) {
+    std::vector<double> res(vec.size() + 1);
+    res[0] = 0;
+    for (size_t i = 1; i < res.size(); ++i) {
+      res[i] = res[i - 1] + vec[i - 1];
+    }
+    return res;
+  }
+
+ public:
+  explicit AverageNoise(const std::vector<double>& vec): logs_(log_(vec)), prefixSum_(prefixSum_(logs_)) {}
+
+  double HandleRequest(const uint32_t& left, const uint32_t& right) {
+    double result = prefixSum_[right + 1] - prefixSum_[left];
+    result /= static_cast<double>(right - left + 1);
+    result = exp(result);
+    return result;
+  }
+};
+
+int main() {
+  std::cout << std::fixed << std::setprecision(6);
+
+  uint32_t num_amount;
+  std::cin >> num_amount;
+
+  std::vector<double> vec(num_amount);
+  for (uint32_t i = 0; i < num_amount; ++i) {
+    std::cin >> vec[i];
+  }
+
+  AverageNoise averageNoise(vec);
+
+  size_t request_amount;
+  std::cin >> request_amount;
+
+  uint32_t left;
+  uint32_t right;
+  for (uint32_t i = 0; i < request_amount; ++i) {
+    std::cin >> left;
+    std::cin >> right;
+
+    std::cout << averageNoise.HandleRequest(left, right) << '\n';
+  }
+}
