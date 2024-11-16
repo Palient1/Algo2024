@@ -1,8 +1,8 @@
-#include <iostream>
-#include <vector>
 #include <cmath>
 #include <cstdint>
 #include <iomanip>
+#include <iostream>
+#include <vector>
 
 class AverageNoise {
  private:
@@ -27,7 +27,8 @@ class AverageNoise {
   }
 
  public:
-  explicit AverageNoise(const std::vector<double>& vec): logs_(Log(vec)), prefixSum_(PrefixSum(logs_)) {}
+  explicit AverageNoise(const std::vector<double>& vec)
+      : logs_(Log(vec)), prefixSum_(PrefixSum(logs_)) {}
 
   double HandleRequest(const uint32_t& left, const uint32_t& right) {
     double result = prefixSum_[right + 1] - prefixSum_[left];
