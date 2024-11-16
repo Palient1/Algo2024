@@ -9,7 +9,7 @@ class AverageNoise {
   std::vector<double> logs_;
   std::vector<double> prefixSum_;
 
-  static std::vector<double> log_(const std::vector<double>& vec) {
+  static std::vector<double> Log(const std::vector<double>& vec) {
     std::vector<double> res(vec.size());
     for (size_t i = 0; i < res.size(); ++i) {
       res[i] = log(vec[i]);
@@ -17,7 +17,7 @@ class AverageNoise {
     return res;
   }
 
-  static std::vector<double> prefixSum_(const std::vector<double>& vec) {
+  static std::vector<double> PrefixSum(const std::vector<double>& vec) {
     std::vector<double> res(vec.size() + 1);
     res[0] = 0;
     for (size_t i = 1; i < res.size(); ++i) {
@@ -27,7 +27,7 @@ class AverageNoise {
   }
 
  public:
-  explicit AverageNoise(const std::vector<double>& vec): logs_(log_(vec)), prefixSum_(prefixSum_(logs_)) {}
+  explicit AverageNoise(const std::vector<double>& vec): logs_(Log(vec)), prefixSum_(PrefixSum(logs_)) {}
 
   double HandleRequest(const uint32_t& left, const uint32_t& right) {
     double result = prefixSum_[right + 1] - prefixSum_[left];
@@ -38,7 +38,9 @@ class AverageNoise {
 };
 
 int main() {
-  std::cout << std::fixed << std::setprecision(6);
+  const int precision = 6;
+
+  std::cout << std::fixed << std::setprecision(precision);
 
   uint32_t num_amount;
   std::cin >> num_amount;
@@ -48,7 +50,7 @@ int main() {
     std::cin >> vec[i];
   }
 
-  AverageNoise averageNoise(vec);
+  AverageNoise average_noise(vec);
 
   size_t request_amount;
   std::cin >> request_amount;
@@ -59,6 +61,6 @@ int main() {
     std::cin >> left;
     std::cin >> right;
 
-    std::cout << averageNoise.HandleRequest(left, right) << '\n';
+    std::cout << average_noise.HandleRequest(left, right) << '\n';
   }
 }
