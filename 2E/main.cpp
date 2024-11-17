@@ -25,18 +25,18 @@ void QuickSort(std::vector<int64_t>& vec, const int64_t& left, const int64_t& ri
 }
 
 int main() {
-  int64_t n;
-  std::cin >> n;
+  int64_t elements_amount;
+  std::cin >> elements_amount;
   int64_t temp;
 
   std::vector<int64_t> vec;
-  for (int i = 0; i < n; ++i) {
+  for (int i = 0; i < elements_amount; ++i) {
     std::cin >> temp;
     vec.push_back(temp);
   }
 
-  QuickSort(vec, 0 , n - 1);
-  for (int i = 0; i < n; ++i) {
+  QuickSort(vec, 0 , elements_amount - 1);
+  for (int i = 0; i < elements_amount; ++i) {
     std::cout << vec[i] << ' ';
   }
 }
