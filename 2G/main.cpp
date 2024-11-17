@@ -1,6 +1,6 @@
 #include <cstdint>
-#include <vector>
 #include <iostream>
+#include <vector>
 
 void RadixSort(std::vector<int64_t>& vec) {
   const uint32_t kLength = 64;
