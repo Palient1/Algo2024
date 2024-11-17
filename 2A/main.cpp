@@ -31,18 +31,18 @@ class Heap {
   }
 
   void SiftDown(const int32_t& index) {
-    if (2 * index + 1>= values_.size()) {
+    if (2 * index + 1 >= values_.size()) {
       return;
     }
 
     int32_t child_index = 2 * index + 1;
 
-    if (child_index + 1 < values_.size() && (values_[child_index + 1].second < values_[child_index].second)) {
+    if (child_index + 1 < values_.size() &&
+        (values_[child_index + 1].second < values_[child_index].second)) {
       child_index += 1;
     }
     std::pair<int32_t, int64_t>& child = values_[child_index];
     std::pair<int32_t, int64_t>& current = values_[index];
-
 
     if (child.second < current.second) {
       std::swap(request_map_[child.first], request_map_[current.first]);
@@ -69,7 +69,8 @@ class Heap {
 
   void ExtractMin() {
     std::swap(values_[0], values_.back());
-    std::swap(request_map_[values_[0].first], request_map_[values_.back().first]);
+    std::swap(request_map_[values_[0].first],
+              request_map_[values_.back().first]);
     request_map_.erase(request_map_.find(values_.back().first));
     values_.pop_back();
     SiftDown(0);
