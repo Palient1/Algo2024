@@ -3,7 +3,7 @@
 #include <vector>
 
 void RadixSort(std::vector<int64_t>& vec) {
-  const uint32_t kLength = 64;
+  const int32_t kLength = 64;
 
   std::vector<std::vector<int64_t>> numbers(2);
   for (int32_t exp = 0; exp < kLength - 1; ++exp) {
