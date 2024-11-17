@@ -1,11 +1,10 @@
-#include <vector>
-#include <unordered_map>
 #include <cstdint>
 #include <iostream>
+#include <vector>
+#include <unordered_map>
 
 class Heap {
  private:
-
   // Request index, value
   std::vector<std::pair<int32_t, int64_t>> values_;
 
