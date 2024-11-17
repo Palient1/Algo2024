@@ -3,13 +3,15 @@
 #include <iostream>
 
 void RadixSort(std::vector<int64_t>& vec) {
+  const uint32_t kLength = 64;
+
   std::vector<std::vector<int64_t>> numbers(2);
-  for (int32_t exp = 0; exp < 63; ++exp) {
+  for (int32_t exp = 0; exp < kLength - 1; ++exp) {
     numbers[0].clear();
     numbers[1].clear();
 
     for (int32_t i = 0; i < static_cast<int32_t>(vec.size()); ++i) {
-      int64_t index = (vec[i] & (1l << exp)) >> exp;
+      int64_t index = (vec[i] & (1L << exp)) >> exp;
       numbers[index].push_back(vec[i]);
     }
 
