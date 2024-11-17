@@ -1,9 +1,6 @@
+#include <iostream>
 #include <stack>
 #include <vector>
-#include <optional>
-#include <stdexcept>
-#include <iostream>
-
 
 // MinStack from
 // https://gitlab.com/Wanaphi/mipt-aads-foreigners-2024-2025/-/blob/main/02_min_queue_/main.cpp?ref_type=heads
@@ -32,7 +29,7 @@ class MinStack {
   }
 
   int32_t Size() const {
-    return static_cast<int32_t>(data_.size());
+    return data_.size();
   }
 
   T GetMin() const {
