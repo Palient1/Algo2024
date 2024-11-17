@@ -30,13 +30,13 @@ class Heap {
   }
 
   void SiftDown(const int32_t& index) {
-    if (2 * index + 1 >= values_.size()) {
+    if (2 * index + 1 >= static_cast<int32_t>(values_.size())) {
       return;
     }
 
     int32_t child_index = 2 * index + 1;
 
-    if (child_index + 1 < values_.size() &&
+    if (child_index + 1 < static_cast<int32_t>(values_.size()) &&
         (values_[child_index + 1].second < values_[child_index].second)) {
       child_index += 1;
     }
