@@ -24,13 +24,9 @@ class MinStack {
     mins_.pop_back();
   }
 
-  bool Empty() const {
-    return data_.empty();
-  }
+  bool Empty() const {  return data_.empty(); }
 
-  int32_t Size() const {
-    return data_.size();
-  }
+  int32_t Size() const { return data_.size(); }
 
   T GetMin() const {
     if (Empty()) {
@@ -51,7 +47,6 @@ class MinStack {
   std::vector<T> mins_;
 };
 
-
 template<typename T>
 class MinQueue {
  private:
@@ -65,9 +60,7 @@ class MinQueue {
     }
   }
  public:
-  void Enqueue(const T& value) {
-    in_stack_.Push(value);
-  }
+  void Enqueue(const T& value) { in_stack_.Push(value); }
 
   T Dequeue() {
     if (out_stack_.Empty()) {
@@ -105,9 +98,7 @@ class MinQueue {
     return std::min(in_stack_.GetMin(), out_stack_.GetMin());
   }
 
-  int32_t Size() {
-    return in_stack_.Size() + out_stack_.Size();
-  }
+  int32_t Size() { return in_stack_.Size() + out_stack_.Size(); }
 
   void Clear() {
     while (!out_stack_.Empty()) {
@@ -135,7 +126,7 @@ int main() {
       int64_t value;
       try {
         value = min_queue.Front();
-      } catch(...) {
+      } catch (...) {
         std::cout << "error" << std::endl;
         continue;
       }
@@ -144,7 +135,7 @@ int main() {
       int64_t value;
       try {
         value = min_queue.Dequeue();
-      } catch(...) {
+      } catch (...) {
         std::cout << "error" << std::endl;
         continue;
       }
@@ -156,7 +147,7 @@ int main() {
       int64_t value;
       try {
         value = min_queue.GetMin();
-      } catch(...) {
+      } catch (...) {
         std::cout << "error" << std::endl;
         continue;
       }
