@@ -24,7 +24,7 @@ class MinStack {
     mins_.pop_back();
   }
 
-  bool Empty() const {  return data_.empty(); }
+  bool Empty() const { return data_.empty(); }
 
   int32_t Size() const { return data_.size(); }
 
@@ -47,7 +47,7 @@ class MinStack {
   std::vector<T> mins_;
 };
 
-template<typename T>
+template <typename T>
 class MinQueue {
  private:
   MinStack<int> in_stack_;
@@ -59,6 +59,7 @@ class MinQueue {
       in_stack_.Pop();
     }
   }
+
  public:
   void Enqueue(const T& value) { in_stack_.Push(value); }
 
