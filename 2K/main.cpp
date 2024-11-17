@@ -106,7 +106,7 @@ class MinQueue {
   }
 
   int32_t Size() {
-    return static_cast<int32_t>(in_stack_.Size() + out_stack_.Size());
+    return in_stack_.Size() + out_stack_.Size();
   }
 
   void Clear() {
