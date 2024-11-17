@@ -17,7 +17,7 @@ void RadixSort(std::vector<int64_t>& vec) {
 
     int32_t ind = 0;
     for (int32_t i = 0; i < 2; ++i) {
-      for (int32_t j = 0; j < numbers[i].size(); ++j) {
+      for (int32_t j = 0; j < static_cast<int32_t>(numbers[i].size()); ++j) {
         vec[ind] = numbers[i][j];
         ++ind;
       }
