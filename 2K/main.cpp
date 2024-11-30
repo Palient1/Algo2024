@@ -164,4 +164,4 @@ void Solver() {
   }
 }
 
-int main() {  Solver(); }
+int main() { Solver(); }
