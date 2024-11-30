@@ -30,7 +30,7 @@ std::vector<int64_t> Input() {
   std::cin >> elements_amount;
   std::vector<int64_t> vec;
   int64_t temp;
-  for (int32_t i = 0; i < elements_amount; ++i) {
+  for (size_t i = 0; i < elements_amount; ++i) {
     std::cin >> temp;
     vec.push_back(temp);
   }
