@@ -99,8 +99,8 @@ class Queue {
       return out_stack_.GetMin();
     }
     return comparator_(in_stack_.GetMin(), out_stack_.GetMin())
-           ? in_stack_.GetMin()
-           : out_stack_.GetMin();
+               ? in_stack_.GetMin()
+               : out_stack_.GetMin();
   }
 
   size_t Size() const { return in_stack_.Size() + out_stack_.Size(); }
@@ -164,6 +164,4 @@ void Solver() {
   }
 }
 
-int main() {
-  Solver();
-}
+int main() {  Solver(); }
