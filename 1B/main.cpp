@@ -38,10 +38,10 @@ class AverageNoise {
   }
 };
 
-std::vector<double> Input(const int8_t& kPrecision) {
+std::vector<double> Input(const int8_t& precision) {
   size_t num_amount;
   std::cin >> num_amount;
-  std::cout << std::fixed << std::setprecision(kPrecision);
+  std::cout << std::fixed << std::setprecision(precision);
 
   std::vector<double> vec(num_amount);
   for (uint32_t i = 0; i < num_amount; ++i) {
