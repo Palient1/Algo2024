@@ -5,17 +5,17 @@
 // MinStack from
 // https://gitlab.com/Wanaphi/mipt-aads-foreigners-2024-2025/-/blob/main/02_min_queue_/main.cpp?ref_type=heads
 
-template <typename T>
-class MinStack {
+template <typename T, typename Comparator = std::less<T>>
+class Stack {
  public:
-  MinStack() = default;
+  Stack() = default;
 
   void Push(const T& value) {
     data_.push_back(value);
     if (mins_.empty()) {
       mins_.push_back(value);
     } else {
-      mins_.push_back(std::min(value, mins_.back()));
+      mins_.push_back(comparator_(value, mins_.back()) ? value : mins_.back());
     }
   }
 
@@ -26,7 +26,7 @@ class MinStack {
 
   bool Empty() const { return data_.empty(); }
 
-  int32_t Size() const { return data_.size(); }
+  size_t Size() const { return data_.size(); }
 
   T GetMin() const {
     if (Empty()) {
@@ -45,13 +45,15 @@ class MinStack {
  private:
   std::vector<T> data_;
   std::vector<T> mins_;
+  Comparator comparator_;
 };
 
-template <typename T>
-class MinQueue {
+template <typename T, typename Comparator = std::less<T>>
+class Queue {
  private:
-  MinStack<int> in_stack_;
-  MinStack<int> out_stack_;
+  Stack<T> in_stack_;
+  Stack<T> out_stack_;
+  Comparator comparator_;
 
   void Shift() {
     while (!in_stack_.Empty()) {
@@ -96,10 +98,12 @@ class MinQueue {
     if (!out_stack_.Empty() && in_stack_.Empty()) {
       return out_stack_.GetMin();
     }
-    return std::min(in_stack_.GetMin(), out_stack_.GetMin());
+    return comparator_(in_stack_.GetMin(), out_stack_.GetMin())
+           ? in_stack_.GetMin()
+           : out_stack_.GetMin();
   }
 
-  int32_t Size() { return in_stack_.Size() + out_stack_.Size(); }
+  size_t Size() const { return in_stack_.Size() + out_stack_.Size(); }
 
   void Clear() {
     while (!out_stack_.Empty()) {
@@ -111,9 +115,9 @@ class MinQueue {
   }
 };
 
-int main() {
+void Solver() {
   int request_amount;
-  MinQueue<int64_t> min_queue;
+  Queue<int64_t> min_queue;
   std::string request;
   std::cin >> request_amount;
   for (int i = 0; i < request_amount; ++i) {
@@ -158,4 +162,8 @@ int main() {
       std::cout << "ok" << std::endl;
     }
   }
+}
+
+int main() {
+  Solver();
 }
