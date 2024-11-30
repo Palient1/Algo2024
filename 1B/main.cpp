@@ -38,19 +38,20 @@ class AverageNoise {
   }
 };
 
-int main() {
-  const int kPrecision = 6;
-
-  std::cout << std::fixed << std::setprecision(kPrecision);
-
-  uint32_t num_amount;
+std::vector<double> Input(const int8_t& kPrecision) {
+  size_t num_amount;
   std::cin >> num_amount;
+  std::cout << std::fixed << std::setprecision(kPrecision);
 
   std::vector<double> vec(num_amount);
   for (uint32_t i = 0; i < num_amount; ++i) {
     std::cin >> vec[i];
   }
 
+  return vec;
+}
+
+void Solver(std::vector<double>& vec) {
   AverageNoise average_noise(vec);
 
   size_t request_amount;
@@ -64,4 +65,12 @@ int main() {
 
     std::cout << average_noise.HandleRequest(left, right) << '\n';
   }
+}
+
+int main() {
+  const int8_t kPrecision = 6;
+
+  std::vector<double> vec = Input(kPrecision);
+
+  Solver(vec);
 }
