@@ -3,10 +3,10 @@
 #include <vector>
 
 void RadixSort(std::vector<int64_t>& vec) {
-  const int32_t kLength = 64;
+  const uint32_t kLength = 64;
 
   std::vector<std::vector<int64_t>> numbers(2);
-  for (int32_t exp = 0; exp < kLength - 1; ++exp) {
+  for (uint32_t exp = 0; exp < kLength - 1; ++exp) {
     numbers[0].clear();
     numbers[1].clear();
 
@@ -15,9 +15,9 @@ void RadixSort(std::vector<int64_t>& vec) {
       numbers[index].push_back(vec[i]);
     }
 
-    int32_t ind = 0;
-    for (int32_t i = 0; i < 2; ++i) {
-      for (int32_t j = 0; j < static_cast<int32_t>(numbers[i].size()); ++j) {
+    uint32_t ind = 0;
+    for (uint32_t i = 0; i < 2; ++i) {
+      for (uint32_t j = 0; j < numbers[i].size(); ++j) {
         vec[ind] = numbers[i][j];
         ++ind;
       }
@@ -25,8 +25,8 @@ void RadixSort(std::vector<int64_t>& vec) {
   }
 }
 
-int main() {
-  int32_t elements_amount;
+std::vector<int64_t> Input() {
+  size_t elements_amount;
   std::cin >> elements_amount;
   std::vector<int64_t> vec;
   int64_t temp;
@@ -34,10 +34,19 @@ int main() {
     std::cin >> temp;
     vec.push_back(temp);
   }
+  return vec;
+}
+
+void Output(const std::vector<int64_t>& vec) {
+  for (int64_t element : vec) {
+    std::cout << element << std::endl;
+  }
+}
+
+int main() {
+  std::vector<int64_t> vec = Input();
 
   RadixSort(vec);
 
-  for (int32_t i = 0; i < elements_amount; ++i) {
-    std::cout << vec[i] << std::endl;
-  }
+  Output(vec);
 }
