@@ -36,15 +36,15 @@ void QuickSort(std::vector<int64_t>& vec, const uint64_t& left,
 
 std::vector<int64_t> Input(const size_t& elements_amount) {
   std::vector<int64_t> vec(elements_amount);
-  for (int64_t& elem: vec) {
+  for (int64_t& elem : vec) {
     std::cin >> elem;
   }
   return vec;
 }
 
-void Output(const uint64_t& elements_amount, const std::vector<int64_t>& vec) {
-  for (int i = 0; i < elements_amount; ++i) {
-    std::cout << vec[i] << ' ';
+void Output(const std::vector<int64_t>& vec) {
+  for (const int64_t& elem : vec) {
+    std::cout << elem << ' ';
   }
 }
 
@@ -55,5 +55,5 @@ int main() {
 
   QuickSort(vec, 0, elements_amount - 1);
 
-  Output(elements_amount, vec);
+  Output(vec);
 }
