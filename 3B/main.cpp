@@ -9,6 +9,16 @@ struct Node {
   Node* right;
   int64_t height;
   Node(const int64_t& val) : data(val), left(nullptr), right(nullptr), height(1) {}
+  ~Node() {
+    if (left != nullptr) {
+      left->~Node();
+    }
+    if (right != nullptr) {
+      right->~Node();
+    }
+    delete left;
+    delete right;
+  }
 };
 
 class AVL {
@@ -16,11 +26,11 @@ class AVL {
   Node* root_;
 
   static int64_t Height(Node* node) {
-    return node ? node->height : 0;
+    return node != nullptr ? node->height : 0;
   }
 
   static int64_t GetBalance(Node* node) {
-    return node ? Height(node->left) - Height(node->right) : 0;
+    return node != nullptr ? Height(node->left) - Height(node->right) : 0;
   }
 
   static Node* RightRotate(Node* node1) {
@@ -50,24 +60,29 @@ class AVL {
   }
 
   Node* Insert(Node* node, const int64_t& key) {
-    if (!node) return new Node(key);
+    if (node == nullptr) { return new Node(key); }
 
-    if (key < node->data)
+    if (key < node->data) {
       node->left = Insert(node->left, key);
-    else if (key > node->data)
+    }
+    else if (key > node->data) {
       node->right = Insert(node->right, key);
-    else
+    }
+    else {
       return node;
+    }
 
     node->height = 1 + std::max(Height(node->left), Height(node->right));
 
     int balance = GetBalance(node);
 
-    if (balance > 1 && key < node->left->data)
+    if (balance > 1 && key < node->left->data) {
       return RightRotate(node);
+    }
 
-    if (balance < -1 && key > node->right->data)
+    if (balance < -1 && key > node->right->data) {
       return LeftRotate(node);
+    }
 
     if (balance > 1 && key > node->left->data) {
       node->left = LeftRotate(node->left);
@@ -83,10 +98,12 @@ class AVL {
   }
 
   Node* FindNext(Node* node, const int64_t& value) {
-    if (!node) return nullptr;
+    if (node == nullptr) {
+      return nullptr;
+    }
     if (node->data >= value) {
-      Node* leftResult = FindNext(node->left, value);
-      return (leftResult) ? leftResult : node;
+      Node* left_result = FindNext(node->left, value);
+      return (left_result != nullptr) ? left_result : node;
     } else {
       return FindNext(node->right, value);
     }
@@ -94,6 +111,12 @@ class AVL {
 
  public:
   AVL() : root_(nullptr) {}
+  ~AVL() {
+    if (root_ != nullptr) {
+      root_->~Node();
+    }
+    delete root_;
+  }
 
   void Insert(const int64_t& key) {
     root_ = Insert(root_, key);
@@ -101,11 +124,13 @@ class AVL {
 
   int64_t Next(const int64_t& value) {
     Node* result = FindNext(root_, value);
-    return result ? result->data : -1;
+    return (result != nullptr) ? result->data : -1;
   }
 };
 
 void Solver() {
+  const uint64_t modulus = 1000000000LL;
+
   uint64_t request_amount;
   std::cin >> request_amount;
 
@@ -118,8 +143,8 @@ void Solver() {
     int64_t value;
     if (request == '+') {
       std::cin >> value;
-      if (parameter) {
-        avl.Insert((value + parameter) % 1000000000LL);
+      if (parameter != 0) {
+        avl.Insert((value + parameter) % modulus);
       } else {
         avl.Insert(value);
       }
