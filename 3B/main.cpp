@@ -9,7 +9,8 @@ struct Node {
   std::shared_ptr<Node> left;
   std::shared_ptr<Node> right;
   int64_t height;
-  Node(const int64_t& val) : data(val), left(nullptr), right(nullptr), height(1) {}
+  Node(const int64_t& val)
+      : data(val), left(nullptr), right(nullptr), height(1) {}
 };
 
 class AVL {
@@ -51,15 +52,15 @@ class AVL {
   }
 
   std::shared_ptr<Node> Insert(std::shared_ptr<Node> node, const int64_t& key) {
-    if (node == nullptr) { return std::make_shared<Node>(key); }
+    if (node == nullptr) {
+      return std::make_shared<Node>(key);
+    }
 
     if (key < node->data) {
       node->left = Insert(node->left, key);
-    }
-    else if (key > node->data) {
+    } else if (key > node->data) {
       node->right = Insert(node->right, key);
-    }
-    else {
+    } else {
       return node;
     }
 
@@ -88,7 +89,8 @@ class AVL {
     return node;
   }
 
-  std::shared_ptr<Node> FindNext(std::shared_ptr<Node> node, const int64_t& value) {
+  std::shared_ptr<Node> FindNext(std::shared_ptr<Node> node,
+                                 const int64_t& value) {
     if (node == nullptr) {
       return nullptr;
     }
@@ -102,9 +104,7 @@ class AVL {
  public:
   AVL() : root_(nullptr) {}
 
-  void Insert(const int64_t& key) {
-    root_ = Insert(root_, key);
-  }
+  void Insert(const int64_t& key) {  root_ = Insert(root_, key); }
 
   int64_t Next(const int64_t& value) {
     std::shared_ptr<Node> result = FindNext(root_, value);

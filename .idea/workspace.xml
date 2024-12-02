@@ -21,9 +21,7 @@
     </configurations>
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="7c5f98a4-9122-4a05-a07d-a66a135b36a3" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/3B/main.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/3B/main.cpp" afterDir="false" />
-    </list>
+    <list default="true" id="7c5f98a4-9122-4a05-a07d-a66a135b36a3" name="Changes" comment="" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -102,7 +100,7 @@
       <workItem from="1732984879081" duration="327000" />
       <workItem from="1733053326025" duration="10000" />
       <workItem from="1733124115811" duration="5018000" />
-      <workItem from="1733163310723" duration="4010000" />
+      <workItem from="1733163310723" duration="4632000" />
     </task>
     <servers />
   </component>
