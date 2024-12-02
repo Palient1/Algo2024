@@ -76,7 +76,7 @@ class Treap {
 
   static bool Exists(std::shared_ptr<Node> node, const int64_t& key) {
     while (node != nullptr) {
-      if (node->key == key)  {
+      if (node->key == key) {
         return true;
       }
       node = (key < node->key) ? node->left : node->right;
