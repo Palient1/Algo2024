@@ -93,8 +93,8 @@ class SplayTree {
     return Splay(key, node);
   }
 
-  std::shared_ptr<Node> Insert(const std::string& key,
-                               const std::string& value, std::shared_ptr<Node> node) {
+  std::shared_ptr<Node> Insert(const std::string& key, const std::string& value,
+                               std::shared_ptr<Node> node) {
     if (node == nullptr) {
       return std::make_shared<Node>(key, value);
     }
