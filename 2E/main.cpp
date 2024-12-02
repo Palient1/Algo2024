@@ -2,8 +2,7 @@
 #include <iostream>
 #include <vector>
 
-int64_t FindPivot(const std::vector<int64_t>& vec, const uint64_t& left,
-                  const uint64_t& right) {
+int64_t FindPivot(const std::vector<int64_t>& vec, const uint64_t& right) {
   return vec[right];
 }
 
@@ -28,7 +27,7 @@ void QuickSort(std::vector<int64_t>& vec, const uint64_t& left,
     return;
   }
 
-  int64_t pivot = FindPivot(vec, left, right);
+  int64_t pivot = FindPivot(vec, right);
   uint64_t middle = Partition(vec, left, right, pivot);
   QuickSort(vec, left, middle - 1);
   QuickSort(vec, middle + 1, right);
