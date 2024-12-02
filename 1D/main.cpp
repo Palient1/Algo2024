@@ -37,7 +37,7 @@ uint64_t MaxDistance(const std::vector<int64_t>& vec,
   return left;
 }
 
-std::vector<int64_t> Input(const uint32_t& thestrals_amount) {
+std::vector<int64_t> Input() {
   uint32_t stall_amount;
   std::cin >> stall_amount;
 
@@ -51,7 +51,7 @@ std::vector<int64_t> Input(const uint32_t& thestrals_amount) {
 int main() {
   uint32_t thestrals_amount;
   std::cin >> thestrals_amount;
-  std::vector<int64_t> vec = Input(thestrals_amount);
+  std::vector<int64_t> vec = Input();
 
   std::cout << MaxDistance(vec, thestrals_amount);
 }
