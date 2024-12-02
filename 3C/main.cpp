@@ -62,30 +62,29 @@ class SplayTree {
 
       node = node->left != nullptr ? RotateRight(node) : node;
       return node;
+    }
 
-      // Key is somewhere in the right
-    } else {
-      if (node->right == nullptr) {
-        return node;
-      }
-
-      // Zag-zig
-      if (key.compare(node->right->key) < 0) {
-        node->right->left = Splay(key, node->right->left);
-        if (node->right->left != nullptr) {
-          node->right = RotateRight(node->right);
-        }
-      }
-
-      // Zag-zag
-      else if (key.compare(node->right->key) > 0) {
-        node->right->right = Splay(key, node->right->right);
-        node = RotateLeft(node);
-      }
-
-      node = node->right != nullptr ? RotateLeft(node) : node;
+    // Key is somewhere in the right
+    if (node->right == nullptr) {
       return node;
     }
+
+    // Zag-zig
+    if (key.compare(node->right->key) < 0) {
+      node->right->left = Splay(key, node->right->left);
+      if (node->right->left != nullptr) {
+        node->right = RotateRight(node->right);
+      }
+    }
+
+    // Zag-zag
+    else if (key.compare(node->right->key) > 0) {
+      node->right->right = Splay(key, node->right->right);
+      node = RotateLeft(node);
+    }
+
+    node = node->right != nullptr ? RotateLeft(node) : node;
+    return node;
   }
 
   std::shared_ptr<Node> Find(const std::string& key, std::shared_ptr<Node> node) {
