@@ -1,6 +1,6 @@
+#include <cstdint>
 #include <iostream>
 #include <vector>
-#include <cstdint>
 
 int64_t FindPivot(const std::vector<int64_t>& vec, const uint64_t& left,
                   const uint64_t& right) {
@@ -9,7 +9,7 @@ int64_t FindPivot(const std::vector<int64_t>& vec, const uint64_t& left,
 
 template <typename T, typename Comparator = std::less<T>>
 uint64_t Partition(std::vector<T>& vec, const uint64_t& left,
-                  const uint64_t& right, const int64_t& pivot) {
+                   const uint64_t& right, const int64_t& pivot) {
   Comparator comparator;
   uint64_t index = left;
   for (uint64_t i = left; i < right; ++i) {
