@@ -111,7 +111,8 @@ class Treap {
   }
 
   int64_t Kth(std::shared_ptr<Node> node, const int64_t& index) const {
-    if (node == nullptr || index < 0 || index >= static_cast<int64_t>(GetSize(node))) {
+    if (node == nullptr || index < 0 ||
+        index >= static_cast<int64_t>(GetSize(node))) {
       return INT64_MIN;
     }
     int64_t left_size = GetSize(node->left);
