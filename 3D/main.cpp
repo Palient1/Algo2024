@@ -57,8 +57,7 @@ class Treap {
     return right;
   }
 
-  std::shared_ptr<Node> Insert(std::shared_ptr<Node> node,
-                               const int64_t& key) {
+  std::shared_ptr<Node> Insert(std::shared_ptr<Node> node, const int64_t& key) {
     std::shared_ptr<Node> new_node = std::make_shared<Node>(key);
     std::shared_ptr<Node> left;
     std::shared_ptr<Node> right;
@@ -66,8 +65,7 @@ class Treap {
     return Merge(Merge(left, new_node), right);
   }
 
-  std::shared_ptr<Node> Erase(std::shared_ptr<Node> node,
-                              const int64_t& key) {
+  std::shared_ptr<Node> Erase(std::shared_ptr<Node> node, const int64_t& key) {
     std::shared_ptr<Node> left;
     std::shared_ptr<Node> mid;
     std::shared_ptr<Node> right;
@@ -78,7 +76,9 @@ class Treap {
 
   static bool Exists(std::shared_ptr<Node> node, const int64_t& key) {
     while (node != nullptr) {
-      if (node->key == key)  { return true; }
+      if (node->key == key)  {
+        return true;
+      }
       node = (key < node->key) ? node->left : node->right;
     }
     return false;
@@ -177,15 +177,18 @@ void Solver() {
     } else if (command == "next") {
       std::cin >> key;
       int64_t result = treap.Next(key);
-      std::cout << (result == INT64_MIN ? "none" : std::to_string(result)) << '\n';
+      std::cout << (result == INT64_MIN ? "none" : std::to_string(result))
+                << '\n';
     } else if (command == "prev") {
       std::cin >> key;
       int64_t result = treap.Prev(key);
-      std::cout << (result == INT64_MAX ? "none" : std::to_string(result)) << '\n';
+      std::cout << (result == INT64_MAX ? "none" : std::to_string(result))
+                << '\n';
     } else if (command == "kth") {
       std::cin >> key;
       int64_t result = treap.Kth(key);
-      std::cout << (result == INT64_MIN ? "none" : std::to_string(result)) << '\n';
+      std::cout << (result == INT64_MIN ? "none" : std::to_string(result))
+                << '\n';
     }
   }
 }
