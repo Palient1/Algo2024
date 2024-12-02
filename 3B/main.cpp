@@ -1,41 +1,32 @@
 #include <cstdint>
 #include <iostream>
+#include <memory>
 
 // With usage of https://habr.com/ru/articles/150732/
 
 struct Node {
   int64_t data;
-  Node* left;
-  Node* right;
+  std::shared_ptr<Node> left;
+  std::shared_ptr<Node> right;
   int64_t height;
   Node(const int64_t& val) : data(val), left(nullptr), right(nullptr), height(1) {}
-  ~Node() {
-    if (left != nullptr) {
-      left->~Node();
-    }
-    if (right != nullptr) {
-      right->~Node();
-    }
-    delete left;
-    delete right;
-  }
 };
 
 class AVL {
  private:
-  Node* root_;
+  std::shared_ptr<Node> root_;
 
-  static int64_t Height(Node* node) {
+  static int64_t Height(std::shared_ptr<Node> node) {
     return node != nullptr ? node->height : 0;
   }
 
-  static int64_t GetBalance(Node* node) {
+  static int64_t GetBalance(std::shared_ptr<Node> node) {
     return node != nullptr ? Height(node->left) - Height(node->right) : 0;
   }
 
-  static Node* RightRotate(Node* node1) {
-    Node* node2 = node1->left;
-    Node* node3 = node2->right;
+  static std::shared_ptr<Node> RightRotate(std::shared_ptr<Node> node1) {
+    std::shared_ptr<Node> node2 = node1->left;
+    std::shared_ptr<Node> node3 = node2->right;
 
     node2->right = node1;
     node1->left = node3;
@@ -46,9 +37,9 @@ class AVL {
     return node2;
   }
 
-  static Node* LeftRotate(Node* node1) {
-    Node* node2 = node1->right;
-    Node* node3 = node2->left;
+  static std::shared_ptr<Node> LeftRotate(std::shared_ptr<Node> node1) {
+    std::shared_ptr<Node> node2 = node1->right;
+    std::shared_ptr<Node> node3 = node2->left;
 
     node2->left = node1;
     node1->right = node3;
@@ -59,8 +50,8 @@ class AVL {
     return node2;
   }
 
-  Node* Insert(Node* node, const int64_t& key) {
-    if (node == nullptr) { return new Node(key); }
+  std::shared_ptr<Node> Insert(std::shared_ptr<Node> node, const int64_t& key) {
+    if (node == nullptr) { return std::make_shared<Node>(key); }
 
     if (key < node->data) {
       node->left = Insert(node->left, key);
@@ -97,39 +88,32 @@ class AVL {
     return node;
   }
 
-  Node* FindNext(Node* node, const int64_t& value) {
+  std::shared_ptr<Node> FindNext(std::shared_ptr<Node> node, const int64_t& value) {
     if (node == nullptr) {
       return nullptr;
     }
     if (node->data >= value) {
-      Node* left_result = FindNext(node->left, value);
+      std::shared_ptr<Node> left_result = FindNext(node->left, value);
       return (left_result != nullptr) ? left_result : node;
-    } else {
-      return FindNext(node->right, value);
     }
+    return FindNext(node->right, value);
   }
 
  public:
   AVL() : root_(nullptr) {}
-  ~AVL() {
-    if (root_ != nullptr) {
-      root_->~Node();
-    }
-    delete root_;
-  }
 
   void Insert(const int64_t& key) {
     root_ = Insert(root_, key);
   }
 
   int64_t Next(const int64_t& value) {
-    Node* result = FindNext(root_, value);
+    std::shared_ptr<Node> result = FindNext(root_, value);
     return (result != nullptr) ? result->data : -1;
   }
 };
 
 void Solver() {
-  const uint64_t modulus = 1000000000LL;
+  const uint64_t kModulus = 1000000000LL;
 
   uint64_t request_amount;
   std::cin >> request_amount;
@@ -144,7 +128,7 @@ void Solver() {
     if (request == '+') {
       std::cin >> value;
       if (parameter != 0) {
-        avl.Insert((value + parameter) % modulus);
+        avl.Insert((value + parameter) % kModulus);
       } else {
         avl.Insert(value);
       }
