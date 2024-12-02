@@ -1,9 +1,8 @@
 #include <cstdint>
-#include <iostream>
-#include <vector>
-#include <string>
-#include <algorithm>
 #include <functional>
+#include <iostream>
+#include <string>
+#include <vector>
 
 template <typename T, typename Comparator = std::less<T>>
 class Heap {
@@ -39,7 +38,8 @@ class Heap {
     uint32_t child_index = 2 * index + 1;
 
     if (child_index + 1 < static_cast<uint32_t>(values_.size()) &&
-        comparator_(values_[child_index + 1].second, values_[child_index].second)) {
+        comparator_(values_[child_index + 1].second,
+                    values_[child_index].second)) {
       child_index += 1;
     }
     std::pair<uint32_t, T>& child = values_[child_index];
@@ -108,6 +108,4 @@ void Solver() {
   }
 }
 
-int main() {
-  Solver();
-}
+int main() { Solver(); }
