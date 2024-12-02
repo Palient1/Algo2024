@@ -6,10 +6,10 @@ bool IsEnough(const std::vector<int64_t>& vec, const uint32_t& length,
               const uint32_t& required_amount) {
   uint32_t count = 1;
   uint32_t last = vec[0];
-  for (uint32_t i = 0; i < vec.size(); ++i) {
-    if (vec[i] - last >= length) {
+  for (const int64_t& elem : vec) {
+    if (elem - last >= length) {
       ++count;
-      last = vec[i];
+      last = elem;
     }
     if (count >= required_amount) {
       return true;
@@ -37,16 +37,22 @@ uint64_t MaxDistance(const std::vector<int64_t>& vec,
   return left;
 }
 
-int main() {
+std::vector<int64_t> Input(const uint32_t& thestrals_amount) {
   uint32_t stall_amount;
-  uint32_t thestrals_amount;
   std::cin >> stall_amount;
-  std::cin >> thestrals_amount;
 
   std::vector<int64_t> vec(stall_amount);
-  for (uint32_t i = 0; i < stall_amount; ++i) {
-    std::cin >> vec[i];
+  for (int64_t& elem : vec) {
+    std::cin >> elem;
   }
+  return vec;
+}
+
+
+int main() {
+  uint32_t thestrals_amount;
+  std::cin >> thestrals_amount;
+  std::vector<int64_t> vec = Input(thestrals_amount);
 
   std::cout << MaxDistance(vec, thestrals_amount);
 }
