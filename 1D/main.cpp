@@ -48,7 +48,6 @@ std::vector<int64_t> Input(const uint32_t& thestrals_amount) {
   return vec;
 }
 
-
 int main() {
   uint32_t thestrals_amount;
   std::cin >> thestrals_amount;
