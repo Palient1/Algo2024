@@ -104,7 +104,7 @@ class AVL {
  public:
   AVL() : root_(nullptr) {}
 
-  void Insert(const int64_t& key) {  root_ = Insert(root_, key); }
+  void Insert(const int64_t& key) { root_ = Insert(root_, key); }
 
   int64_t Next(const int64_t& value) {
     std::shared_ptr<Node> result = FindNext(root_, value);
