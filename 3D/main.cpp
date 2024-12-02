@@ -114,13 +114,14 @@ class Treap {
     if (node == nullptr || index < 0 || index >= GetSize(node)) {
       return INT64_MIN;
     }
-    int64_t leftSize = GetSize(node->left);
-    if (index < leftSize) {
+    int64_t left_size = GetSize(node->left);
+    if (index < left_size) {
       return Kth(node->left, index);
-    } else if (index == leftSize) {
+    }
+    if (index == left_size) {
       return node->key;
     }
-    return Kth(node->right, index - leftSize - 1);
+    return Kth(node->right, index - left_size - 1);
   }
 
  public:
