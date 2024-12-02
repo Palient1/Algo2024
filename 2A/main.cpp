@@ -1,94 +1,94 @@
 #include <cstdint>
 #include <iostream>
-#include <unordered_map>
 #include <vector>
+#include <string>
+#include <algorithm>
+#include <functional>
 
+template <typename T, typename Comparator = std::less<T>>
 class Heap {
  private:
   // Request index, value
-  std::vector<std::pair<int32_t, int64_t>> values_;
+  std::vector<std::pair<uint32_t, T>> values_;
 
-  // Request index, index in vector
-  std::unordered_map<int32_t, int32_t> request_map_;
+  // requests_[i] stores index of element added in i'th request
+  std::vector<uint32_t> requests_;
 
-  int32_t current_request_;
+  uint32_t current_request_;
+  Comparator comparator_;
 
-  void SiftUp(const int32_t& index) {
+  void SiftUp(const uint32_t& index) {
     if (index == 0) {
       return;
     }
-    int32_t parent_index = (index - 1) / 2;
-    std::pair<int32_t, int64_t>& parent = values_[parent_index];
-    std::pair<int32_t, int64_t>& current = values_[index];
+    uint32_t parent_index = (index - 1) / 2;
+    std::pair<uint32_t, T>& parent = values_[parent_index];
+    std::pair<uint32_t, T>& current = values_[index];
 
-    if (parent.second > current.second) {
-      std::swap(request_map_[parent.first], request_map_[current.first]);
+    if (comparator_(current.second, parent.second)) {
       std::swap(parent, current);
-
       SiftUp(parent_index);
     }
   }
 
-  void SiftDown(const int32_t& index) {
-    if (2 * index + 1 >= static_cast<int32_t>(values_.size())) {
+  void SiftDown(const uint32_t& index) {
+    if (2 * index + 1 >= static_cast<uint32_t>(values_.size())) {
       return;
     }
 
-    int32_t child_index = 2 * index + 1;
+    uint32_t child_index = 2 * index + 1;
 
-    if (child_index + 1 < static_cast<int32_t>(values_.size()) &&
-        (values_[child_index + 1].second < values_[child_index].second)) {
+    if (child_index + 1 < static_cast<uint32_t>(values_.size()) &&
+        comparator_(values_[child_index + 1].second, values_[child_index].second)) {
       child_index += 1;
     }
-    std::pair<int32_t, int64_t>& child = values_[child_index];
-    std::pair<int32_t, int64_t>& current = values_[index];
+    std::pair<uint32_t, T>& child = values_[child_index];
+    std::pair<uint32_t, T>& current = values_[index];
 
-    if (child.second < current.second) {
-      std::swap(request_map_[child.first], request_map_[current.first]);
+    if (comparator_(child.second, current.second)) {
       std::swap(child, current);
       SiftDown(child_index);
     }
   }
 
  public:
-  Heap() : current_request_(0) {}
+  Heap() = default;
 
-  void Insert(const int64_t& element) {
+  void Insert(const T& element) {
     values_.push_back({current_request_, element});
-    request_map_[current_request_] = values_.size() - 1;
+    requests_.push_back(values_.size() - 1);
     SiftUp(values_.size() - 1);
-
     ++current_request_;
   }
 
-  int64_t GetMin() {
+  T GetMin() {
     ++current_request_;
     return values_[0].second;
   }
 
   void ExtractMin() {
     std::swap(values_[0], values_.back());
-    std::swap(request_map_[values_[0].first],
-              request_map_[values_.back().first]);
-    request_map_.erase(request_map_.find(values_.back().first));
+    requests_[values_[0].first] = values_.size() - 1;
+    requests_.pop_back();
     values_.pop_back();
     SiftDown(0);
     ++current_request_;
   }
 
-  void DecreaseKey(const int32_t& request, const uint64_t& delta) {
-    values_[request_map_[request]].second -= delta;
-    SiftUp(request_map_[request]);
+  void DecreaseKey(const uint32_t& request, const T& delta) {
+    uint32_t value_index = requests_[request];
+    values_[value_index].second -= delta;
+    SiftUp(value_index);
     ++current_request_;
   }
 };
 
-int32_t main() {
-  int32_t request_amount;
-  Heap heap;
+void Solver() {
+  uint32_t request_amount;
+  Heap<int64_t> heap;
   std::string request;
   std::cin >> request_amount;
-  for (int32_t i = 0; i < request_amount; ++i) {
+  for (uint32_t i = 0; i < request_amount; ++i) {
     std::cin >> request;
     if (request == "insert") {
       int64_t x;
@@ -100,10 +100,14 @@ int32_t main() {
     } else if (request == "extractMin") {
       heap.ExtractMin();
     } else if (request == "decreaseKey") {
-      int32_t request_num;
-      uint64_t delta;
+      uint32_t request_num;
+      int64_t delta;
       std::cin >> request_num >> delta;
       heap.DecreaseKey(request_num - 1, delta);
     }
   }
+}
+
+int main() {
+  Solver();
 }
