@@ -33,7 +33,8 @@ class SplayTree {
     return temp_root;
   }
 
-  std::shared_ptr<Node> Splay(const std::string& key, std::shared_ptr<Node> node) {
+  std::shared_ptr<Node> Splay(const std::string& key,
+                              std::shared_ptr<Node> node) {
     if (node == nullptr || node->key == key) {
       return node;
     }
@@ -87,12 +88,13 @@ class SplayTree {
     return node;
   }
 
-  std::shared_ptr<Node> Find(const std::string& key, std::shared_ptr<Node> node) {
+  std::shared_ptr<Node> Find(const std::string& key,
+                             std::shared_ptr<Node> node) {
     return Splay(key, node);
   }
 
   std::shared_ptr<Node> Insert(const std::string& key,
-                                const std::string& value, std::shared_ptr<Node> node) {
+                               const std::string& value, std::shared_ptr<Node> node) {
     if (node == nullptr) {
       return std::make_shared<Node>(key, value);
     }
