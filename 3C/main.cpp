@@ -41,7 +41,6 @@ class SplayTree {
 
     // Key is somewhere in the left
     if (key.compare(node->key) < 0) {
-
       if (node->left == nullptr) {
         return node;
       }
