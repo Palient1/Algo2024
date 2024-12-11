@@ -6,7 +6,10 @@
 
 template <typename T>
 T FindPivot(const std::vector<T>& vec, const uint64_t& left, const uint64_t& right) {
-  uint64_t pivot_ind = left + std::rand() % (right - left + 1);
+  if (left >= right) {
+    return vec[right];
+  }
+  uint64_t pivot_ind = left + std::rand() % (right - left);
   return vec[pivot_ind];
 }
 
