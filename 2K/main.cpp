@@ -51,8 +51,8 @@ class Stack {
 template <typename T, typename Comparator = std::less<T>>
 class Queue {
  private:
-  Stack<T> in_stack_;
-  Stack<T> out_stack_;
+  Stack<T, Comparator> in_stack_;
+  Stack<T, Comparator> out_stack_;
   Comparator comparator_;
 
   void Shift() {
@@ -116,11 +116,11 @@ class Queue {
 };
 
 void Solver() {
-  int request_amount;
+  size_t request_amount;
   Queue<int64_t> min_queue;
   std::string request;
   std::cin >> request_amount;
-  for (int i = 0; i < request_amount; ++i) {
+  for (size_t i = 0; i < request_amount; ++i) {
     std::cin >> request;
     if (request == "enqueue") {
       int64_t value;
