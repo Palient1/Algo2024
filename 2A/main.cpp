@@ -16,7 +16,7 @@ class Heap {
   uint32_t current_request_;
   Comparator comparator_;
 
-  void SiftUp(const uint32_t& index) {
+  void SiftUp(const uint32_t index) {
     if (index == 0) {
       return;
     }
@@ -30,7 +30,7 @@ class Heap {
     }
   }
 
-  void SiftDown(const uint32_t& index) {
+  void SiftDown(const uint32_t index) {
     if (2 * index + 1 >= static_cast<uint32_t>(values_.size())) {
       return;
     }
@@ -75,7 +75,7 @@ class Heap {
     ++current_request_;
   }
 
-  void DecreaseKey(const uint32_t& request, const T& delta) {
+  void DecreaseKey(const uint32_t request, const T& delta) {
     uint32_t value_index = requests_[request];
     values_[value_index].second -= delta;
     SiftUp(value_index);
