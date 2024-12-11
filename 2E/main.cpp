@@ -1,11 +1,12 @@
 #include <cstdint>
-#include <iostream>
-#include <vector>
 #include <cstdlib>
 #include <ctime>
+#include <iostream>
+#include <vector>
 
 template <typename T>
-T FindPivot(const std::vector<T>& vec, const uint64_t& left, const uint64_t& right) {
+T FindPivot(const std::vector<T>& vec, const uint64_t& left,
+            const uint64_t& right) {
   if (left >= right) {
     return vec[right];
   }
