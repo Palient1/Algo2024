@@ -25,16 +25,13 @@ void RadixSort(std::vector<int64_t>& vec) {
   }
 }
 
-std::vector<int64_t> Input() {
+void Input(std::vector<int64_t>& vec) {
   size_t elements_amount;
   std::cin >> elements_amount;
-  std::vector<int64_t> vec;
-  int64_t temp;
-  for (size_t i = 0; i < elements_amount; ++i) {
-    std::cin >> temp;
-    vec.push_back(temp);
+  vec.resize(elements_amount);
+  for (int64_t elem : vec) {
+    std::cin >> elem;
   }
-  return vec;
 }
 
 void Output(const std::vector<int64_t>& vec) {
@@ -44,7 +41,9 @@ void Output(const std::vector<int64_t>& vec) {
 }
 
 int main() {
-  std::vector<int64_t> vec = Input();
+  std::vector<int64_t> vec;
+
+  Input(vec&);
 
   RadixSort(vec);
 
