@@ -43,7 +43,7 @@ void Output(const std::vector<int64_t>& vec) {
 int main() {
   std::vector<int64_t> vec;
 
-  Input(vec&);
+  Input(vec);
 
   RadixSort(vec);
 
