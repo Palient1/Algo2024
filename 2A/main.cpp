@@ -16,13 +16,13 @@ class Heap {
   uint32_t current_request_;
   Comparator comparator_;
 
-  void SiftUp(const uint32_t index) {
-    if (index == 0) {
+  void SiftUp(const uint32_t kIndex) {
+    if (kIndex == 0) {
       return;
     }
-    uint32_t parent_index = (index - 1) / 2;
+    uint32_t parent_index = (kIndex - 1) / 2;
     std::pair<uint32_t, T>& parent = values_[parent_index];
-    std::pair<uint32_t, T>& current = values_[index];
+    std::pair<uint32_t, T>& current = values_[kIndex];
 
     if (comparator_(current.second, parent.second)) {
       std::swap(parent, current);
@@ -30,12 +30,12 @@ class Heap {
     }
   }
 
-  void SiftDown(const uint32_t index) {
-    if (2 * index + 1 >= static_cast<uint32_t>(values_.size())) {
+  void SiftDown(const uint32_t kIndex) {
+    if (2 * kIndex + 1 >= static_cast<uint32_t>(values_.size())) {
       return;
     }
 
-    uint32_t child_index = 2 * index + 1;
+    uint32_t child_index = 2 * kIndex + 1;
 
     if (child_index + 1 < static_cast<uint32_t>(values_.size()) &&
         comparator_(values_[child_index + 1].second,
@@ -43,7 +43,7 @@ class Heap {
       child_index += 1;
     }
     std::pair<uint32_t, T>& child = values_[child_index];
-    std::pair<uint32_t, T>& current = values_[index];
+    std::pair<uint32_t, T>& current = values_[kIndex];
 
     if (comparator_(child.second, current.second)) {
       std::swap(child, current);
@@ -75,8 +75,8 @@ class Heap {
     ++current_request_;
   }
 
-  void DecreaseKey(const uint32_t request, const T& delta) {
-    uint32_t value_index = requests_[request];
+  void DecreaseKey(const uint32_t kRequest, const T& delta) {
+    uint32_t value_index = requests_[kRequest];
     values_[value_index].second -= delta;
     SiftUp(value_index);
     ++current_request_;
