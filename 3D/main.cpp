@@ -1,38 +1,55 @@
 #include <iostream>
+#include <limits>
 #include <memory>
+#include <random>
 #include <string>
 
+template <typename T>
+struct Node;
+
+template <typename T>
+using NodePtr = std::shared_ptr<Node<T>>;
+
+template <typename T>
 struct Node {
-  int64_t key;
+  T key;
   int64_t priority;
   uint64_t size;
-  std::shared_ptr<Node> left;
-  std::shared_ptr<Node> right;
+  NodePtr<T> left;
+  NodePtr<T> right;
 
-  explicit Node(const int64_t& key)
-      : key(key), priority(rand()), size(1), left(nullptr), right(nullptr) {}
+  explicit Node(const T& key)
+      : key(key), priority(), size(1), left(nullptr), right(nullptr) {
+    std::mt19937_64 generator(std::random_device{}());
+    std::uniform_int_distribution<int64_t> distribution(
+        std::numeric_limits<int64_t>::min(),
+        std::numeric_limits<int64_t>::max()
+    );
+    priority = distribution(generator);
+  }
 };
 
+template <typename T, typename Comparator = std::less<T>>
 class Treap {
  private:
-  std::shared_ptr<Node> root_;
+  NodePtr<T> root_;
+  Comparator comparator_;
 
-  static uint64_t GetSize(std::shared_ptr<Node> node) {
+  static uint64_t GetSize(NodePtr<T> node) {
     return node ? node->size : 0;
   }
 
-  static void UpdateSize(std::shared_ptr<Node> node) {
+  static void UpdateSize(NodePtr<T> node) {
     if (node != nullptr) {
       node->size = GetSize(node->left) + GetSize(node->right) + 1;
     }
   }
 
-  void Split(std::shared_ptr<Node> node, const int64_t& key,
-             std::shared_ptr<Node>& left, std::shared_ptr<Node>& right) {
+  void Split(NodePtr<T> node, const T& key, NodePtr<T>& left, NodePtr<T>& right) {
     if (node == nullptr) {
       left = nullptr;
       right = nullptr;
-    } else if (key > node->key) {
+    } else if (!comparator_(key, node->key)) {
       Split(node->right, key, node->right, right);
       left = node;
     } else {
@@ -42,8 +59,7 @@ class Treap {
     UpdateSize(node);
   }
 
-  std::shared_ptr<Node> Merge(std::shared_ptr<Node> left,
-                              std::shared_ptr<Node> right) {
+  NodePtr<T> Merge(NodePtr<T> left, NodePtr<T> right) {
     if (left == nullptr || right == nullptr) {
       return (left == nullptr) ? left : right;
     }
@@ -57,37 +73,37 @@ class Treap {
     return right;
   }
 
-  std::shared_ptr<Node> Insert(std::shared_ptr<Node> node, const int64_t& key) {
-    std::shared_ptr<Node> new_node = std::make_shared<Node>(key);
-    std::shared_ptr<Node> left;
-    std::shared_ptr<Node> right;
+  NodePtr<T> Insert(NodePtr<T> node, const T& key) {
+    NodePtr<T> new_node = std::make_shared<Node<T>>(key);
+    NodePtr<T> left;
+    NodePtr<T> right;
     Split(node, key, left, right);
     return Merge(Merge(left, new_node), right);
   }
 
-  std::shared_ptr<Node> Erase(std::shared_ptr<Node> node, const int64_t& key) {
-    std::shared_ptr<Node> left;
-    std::shared_ptr<Node> mid;
-    std::shared_ptr<Node> right;
+  NodePtr<T> Erase(NodePtr<T> node, const T& key) {
+    NodePtr<T> left;
+    NodePtr<T> mid;
+    NodePtr<T> right;
     Split(node, key, left, mid);
     Split(mid, key + 1, mid, right);
     return Merge(left, right);
   }
 
-  static bool Exists(std::shared_ptr<Node> node, const int64_t& key) {
+  bool Exists(NodePtr<T> node, const T& key) const {
     while (node != nullptr) {
       if (node->key == key) {
         return true;
       }
-      node = (key < node->key) ? node->left : node->right;
+      node = comparator_(key, node->key) ? node->left : node->right;
     }
     return false;
   }
 
-  static int64_t Next(std::shared_ptr<Node> node, const int64_t& key) {
-    int64_t result = INT64_MAX;
+  T Next(NodePtr<T> node, const T& key) const {
+    T result = std::numeric_limits<T>::max();
     while (node != nullptr) {
-      if (node->key > key) {
+      if (!comparator_(node->key, key)) {
         result = node->key;
         node = node->left;
       } else {
@@ -97,10 +113,10 @@ class Treap {
     return result;
   }
 
-  static int64_t Prev(std::shared_ptr<Node> node, const int64_t& key) {
-    int64_t result = INT64_MIN;
+  T Prev(NodePtr<T> node, const T& key) const {
+    T result = std::numeric_limits<T>::min();
     while (node != nullptr) {
-      if (node->key < key) {
+      if (comparator_(node->key, key)) {
         result = node->key;
         node = node->right;
       } else {
@@ -110,7 +126,7 @@ class Treap {
     return result;
   }
 
-  int64_t Kth(std::shared_ptr<Node> node, const int64_t& index) const {
+  T Kth(NodePtr<T> node, const T& index) const {
     if (node == nullptr || index < 0 ||
         index >= static_cast<int64_t>(GetSize(node))) {
       return INT64_MIN;
@@ -128,39 +144,39 @@ class Treap {
  public:
   Treap() : root_(nullptr) {}
 
-  void Insert(const int64_t& key) {
+  void Insert(const T& key) {
     if (!Exists(root_, key)) {
       root_ = Insert(root_, key);
     }
   }
 
-  void Erase(const int64_t& key) {
+  void Erase(const T& key) {
     if (Exists(root_, key)) {
       root_ = Erase(root_, key);
     }
   }
 
-  [[nodiscard]] bool Exists(const int64_t& key) const {
+  bool Exists(const T& key) const {
     return Exists(root_, key);
   }
 
-  [[nodiscard]] int64_t Next(const int64_t& key) const {
-    int64_t result = Next(root_, key);
+  T Next(const T& key) const {
+    T result = Next(root_, key);
     return (result == INT64_MAX) ? INT64_MIN : result;
   }
 
-  [[nodiscard]] int64_t Prev(const int64_t& key) const {
-    int64_t result = Prev(root_, key);
+  T Prev(const T& key) const {
+    T result = Prev(root_, key);
     return (result == INT64_MIN) ? INT64_MAX : result;
   }
 
-  [[nodiscard]] int64_t Kth(const int64_t& index) const {
+  T Kth(const T& index) const {
     return Kth(root_, index);
   }
 };
 
 void Solver() {
-  Treap treap;
+  Treap<int64_t> treap;
 
   std::string command;
   int64_t key;
