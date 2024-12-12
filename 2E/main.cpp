@@ -5,8 +5,8 @@
 #include <vector>
 
 template <typename T>
-T FindPivot(const std::vector<T>& vec, const uint64_t& left,
-            const uint64_t& right) {
+T FindPivot(const std::vector<T>& vec, const uint64_t left,
+            const uint64_t right) {
   if (left >= right) {
     return vec[right];
   }
@@ -30,8 +30,8 @@ uint64_t Partition(std::vector<T>& vec, const uint64_t& left,
 }
 
 template <typename T, typename Comparator = std::less<T>>
-void QuickSort(std::vector<T>& vec, const uint64_t& left,
-               const uint64_t& right) {
+void QuickSort(std::vector<T>& vec, const uint64_t left,
+               const uint64_t right) {
   if (left >= right) {
     return;
   }
