@@ -31,7 +31,7 @@ class AverageNoise {
     PrefixSum(vec, prefixSum_);
   }
 
-  double HandleRequest(const uint32_t kLeft, const uint32_t kRight) {
+  [[nodiscard]] double HandleRequest(const uint32_t kLeft, const uint32_t kRight) const {
     double result = prefixSum_[kRight + 1] - prefixSum_[kLeft];
     result /= static_cast<double>(kRight - kLeft + 1);
     result = exp(result);
