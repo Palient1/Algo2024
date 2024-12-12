@@ -5,41 +5,41 @@
 #include <vector>
 
 template <typename T>
-T FindPivot(const std::vector<T>& vec, const uint64_t left,
-            const uint64_t right) {
-  if (left >= right) {
-    return vec[right];
+T FindPivot(const std::vector<T>& vec, const uint64_t kLeft,
+            const uint64_t kRight) {
+  if (kLeft >= kRight) {
+    return vec[kRight];
   }
-  uint64_t pivot_ind = left + std::rand() % (right - left);
+  uint64_t pivot_ind = kLeft + std::rand() % (kRight - kLeft);
   return vec[pivot_ind];
 }
 
 template <typename T, typename Comparator = std::less<T>>
-uint64_t Partition(std::vector<T>& vec, const uint64_t& left,
-                   const uint64_t& right, const T& pivot) {
+uint64_t Partition(std::vector<T>& vec, const uint64_t kLeft,
+                   const uint64_t kRight, const T& pivot) {
   Comparator comparator;
-  uint64_t index = left;
-  for (uint64_t i = left; i < right; ++i) {
+  uint64_t index = kLeft;
+  for (uint64_t i = kLeft; i < kRight; ++i) {
     if (comparator(vec[i], pivot)) {
       std::swap(vec[index], vec[i]);
       index++;
     }
   }
-  std::swap(vec[index], vec[right]);
+  std::swap(vec[index], vec[kRight]);
   return index;
 }
 
 template <typename T, typename Comparator = std::less<T>>
-void QuickSort(std::vector<T>& vec, const uint64_t left,
-               const uint64_t right) {
-  if (left >= right) {
+void QuickSort(std::vector<T>& vec, const uint64_t kLeft,
+               const uint64_t kRight) {
+  if (kLeft >= kRight) {
     return;
   }
 
-  T pivot = FindPivot<T>(vec, left, right);
-  uint64_t middle = Partition<T, Comparator>(vec, left, right, pivot);
-  QuickSort<T, Comparator>(vec, left, middle - 1);
-  QuickSort<T, Comparator>(vec, middle + 1, right);
+  T pivot = FindPivot<T>(vec, kLeft, kRight);
+  uint64_t middle = Partition<T, Comparator>(vec, kLeft, kRight, pivot);
+  QuickSort<T, Comparator>(vec, kLeft, middle - 1);
+  QuickSort<T, Comparator>(vec, middle + 1, kRight);
 }
 
 template <typename T>
