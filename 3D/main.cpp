@@ -159,15 +159,15 @@ class Treap {
   T Next(const T& key) const {
     T result = Next(root_, key);
     return (result == std::numeric_limits<T>::max())
-           ? std::numeric_limits<T>::min()
-           : result;
+               ? std::numeric_limits<T>::min()
+               : result;
   }
 
   T Prev(const T& key) const {
     T result = Prev(root_, key);
     return (result == std::numeric_limits<T>::min())
-           ? std::numeric_limits<T>::max()
-           : result;
+               ? std::numeric_limits<T>::max()
+               : result;
   }
 
   T Kth(const T& index) const { return Kth(root_, index); }
