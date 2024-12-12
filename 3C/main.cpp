@@ -17,7 +17,10 @@ struct Node {
   NodePtr<T> right;
 
   Node(std::string key, std::string value)
-      : key(std::move(key)), value(std::move(value)), left(nullptr), right(nullptr) {}
+      : key(std::move(key)),
+      value(std::move(value)),
+      left(nullptr),
+      right(nullptr) {}
 };
 
 template <typename T, typename Comparator = std::less<T>>
@@ -99,7 +102,8 @@ class SplayTree {
     return Splay(key, node);
   }
 
-  NodePtr<T> Insert(const std::string& key, const std::string& value, NodePtr<T> node) {
+  NodePtr<T> Insert(const std::string& key, const std::string& value,
+                    NodePtr<T> node) {
     if (node == nullptr) {
       return std::make_shared<Node<T>>(key, value);
     }
