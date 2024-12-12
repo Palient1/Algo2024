@@ -23,8 +23,7 @@ struct Node {
     std::mt19937_64 generator(std::random_device{}());
     std::uniform_int_distribution<int64_t> distribution(
         std::numeric_limits<int64_t>::min(),
-        std::numeric_limits<int64_t>::max()
-    );
+        std::numeric_limits<int64_t>::max());
     priority = distribution(generator);
   }
 };
@@ -35,9 +34,7 @@ class Treap {
   NodePtr<T> root_;
   Comparator comparator_;
 
-  static uint64_t GetSize(NodePtr<T> node) {
-    return node ? node->size : 0;
-  }
+  static uint64_t GetSize(NodePtr<T> node) { return node ? node->size : 0; }
 
   static void UpdateSize(NodePtr<T> node) {
     if (node != nullptr) {
@@ -45,7 +42,8 @@ class Treap {
     }
   }
 
-  void Split(NodePtr<T> node, const T& key, NodePtr<T>& left, NodePtr<T>& right) {
+  void Split(NodePtr<T> node, const T& key, NodePtr<T>& left,
+             NodePtr<T>& right) {
     if (node == nullptr) {
       left = nullptr;
       right = nullptr;
@@ -156,23 +154,23 @@ class Treap {
     }
   }
 
-  bool Exists(const T& key) const {
-    return Exists(root_, key);
-  }
+  bool Exists(const T& key) const { return Exists(root_, key); }
 
   T Next(const T& key) const {
     T result = Next(root_, key);
-    return (result == INT64_MAX) ? INT64_MIN : result;
+    return (result == std::numeric_limits<T>::max())
+           ? std::numeric_limits<T>::min()
+           : result;
   }
 
   T Prev(const T& key) const {
     T result = Prev(root_, key);
-    return (result == INT64_MIN) ? INT64_MAX : result;
+    return (result == std::numeric_limits<T>::min())
+           ? std::numeric_limits<T>::max()
+           : result;
   }
 
-  T Kth(const T& index) const {
-    return Kth(root_, index);
-  }
+  T Kth(const T& index) const { return Kth(root_, index); }
 };
 
 void Solver() {
