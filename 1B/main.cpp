@@ -31,7 +31,8 @@ class AverageNoise {
     PrefixSum(vec, prefixSum_);
   }
 
-  [[nodiscard]] double HandleRequest(const uint32_t kLeft, const uint32_t kRight) const {
+  [[nodiscard]] double HandleRequest(const uint32_t kLeft,
+                                     const uint32_t kRight) const {
     double result = prefixSum_[kRight + 1] - prefixSum_[kLeft];
     result /= static_cast<double>(kRight - kLeft + 1);
     result = exp(result);
@@ -46,7 +47,7 @@ void Input(const int8_t kPrecision, std::vector<double>& vec) {
 
   vec.resize(num_amount);
 
-  for (double& elem: vec) {
+  for (double& elem : vec) {
     std::cin >> elem;
   }
 }
