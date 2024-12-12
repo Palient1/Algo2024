@@ -1,58 +1,66 @@
 #include <iostream>
 #include <memory>
-#include <string>
+#include <utility>
 
+template <typename T>
+struct Node;
+
+template <typename T>
+using NodePtr = std::shared_ptr<Node<T>>;
+
+template <typename T>
 struct Node {
  public:
   std::string key;
   std::string value;
-  std::shared_ptr<Node> left;
-  std::shared_ptr<Node> right;
+  NodePtr<T> left;
+  NodePtr<T> right;
 
-  Node(const std::string& key, const std::string& value)
-      : key(key), value(value), left(nullptr), right(nullptr) {}
+  Node(std::string key, std::string value)
+      : key(std::move(key)), value(std::move(value)), left(nullptr), right(nullptr) {}
 };
 
+template <typename T, typename Comparator = std::less<T>>
 class SplayTree {
  private:
-  std::shared_ptr<Node> root_;
+  NodePtr<T> root_;
+  Comparator comparator_;
 
-  static std::shared_ptr<Node> RotateRight(std::shared_ptr<Node> temp_root) {
-    std::shared_ptr<Node> temp_node = temp_root->left;
+  static NodePtr<T> RotateRight(NodePtr<T> temp_root) {
+    NodePtr<T> temp_node = temp_root->left;
     temp_root->left = temp_node->right;
     temp_node->right = temp_root;
     temp_root = temp_node;
     return temp_root;
   }
 
-  static std::shared_ptr<Node> RotateLeft(std::shared_ptr<Node> temp_root) {
-    std::shared_ptr<Node> temp_node = temp_root->right;
+  static NodePtr<T> RotateLeft(NodePtr<T> temp_root) {
+    NodePtr<T> temp_node = temp_root->right;
     temp_root->right = temp_node->left;
     temp_node->left = temp_root;
     temp_root = temp_node;
     return temp_root;
   }
 
-  std::shared_ptr<Node> Splay(const std::string& key,
-                              std::shared_ptr<Node> node) {
+  NodePtr<T> Splay(const std::string& key, NodePtr<T> node) {
     if (node == nullptr || node->key == key) {
       return node;
     }
 
     // Key is somewhere in the left
-    if (key.compare(node->key) < 0) {
+    if (comparator_(key, node->key)) {
       if (node->left == nullptr) {
         return node;
       }
 
       // Zig-zig
-      if (key.compare(node->left->key) < 0) {
+      if (comparator_(key, node->key)) {
         node->left->left = Splay(key, node->left->left);
         node = RotateRight(node);
       }
 
       // Zig-zag
-      else if (key.compare(node->left->key) > 0) {
+      else if (!comparator_(key, node->left->key)) {
         node->left->right = Splay(key, node->left->right);
 
         if (node->left->right != nullptr) {
@@ -70,7 +78,7 @@ class SplayTree {
     }
 
     // Zag-zig
-    if (key.compare(node->right->key) < 0) {
+    if (comparator_(key, node->right->key)) {
       node->right->left = Splay(key, node->right->left);
       if (node->right->left != nullptr) {
         node->right = RotateRight(node->right);
@@ -78,7 +86,7 @@ class SplayTree {
     }
 
     // Zag-zag
-    else if (key.compare(node->right->key) > 0) {
+    else if (!comparator_(key, node->right->key)) {
       node->right->right = Splay(key, node->right->right);
       node = RotateLeft(node);
     }
@@ -87,15 +95,13 @@ class SplayTree {
     return node;
   }
 
-  std::shared_ptr<Node> Find(const std::string& key,
-                             std::shared_ptr<Node> node) {
+  NodePtr<T> Find(const std::string& key, NodePtr<T> node) {
     return Splay(key, node);
   }
 
-  std::shared_ptr<Node> Insert(const std::string& key, const std::string& value,
-                               std::shared_ptr<Node> node) {
+  NodePtr<T> Insert(const std::string& key, const std::string& value, NodePtr<T> node) {
     if (node == nullptr) {
-      return std::make_shared<Node>(key, value);
+      return std::make_shared<Node<T>>(key, value);
     }
 
     node = Splay(key, node);
@@ -103,8 +109,8 @@ class SplayTree {
       return node;
     }
 
-    std::shared_ptr<Node> new_node = std::make_shared<Node>(key, value);
-    if (key.compare(node->key) < 0) {
+    NodePtr<T> new_node = std::make_shared<Node<T>>(key, value);
+    if (comparator_(key, node->key)) {
       new_node->right = node;
       new_node->left = node->left;
       node->left = nullptr;
@@ -136,8 +142,8 @@ void Solver() {
   uint32_t key_amount;
   std::cin >> key_amount;
 
-  SplayTree name_to_car;
-  SplayTree car_to_name;
+  SplayTree<std::string> name_to_car;
+  SplayTree<std::string> car_to_name;
 
   std::string name;
   std::string car;
