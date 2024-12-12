@@ -10,8 +10,7 @@ struct Node {
   std::shared_ptr<Node> left;
   std::shared_ptr<Node> right;
   size_t height;
-  Node(const T& val)
-      : data(val), left(nullptr), right(nullptr), height(1) {}
+  Node(const T& val) : data(val), left(nullptr), right(nullptr), height(1) {}
 };
 
 template <typename T>
@@ -58,11 +57,11 @@ class AVL {
     return LeftRotate(node);
   }
 
-  static std::shared_ptr<Node<T>> BigRightRotate(std::shared_ptr<Node<T>> node) {
+  static std::shared_ptr<Node<T>> BigRightRotate(
+      std::shared_ptr<Node<T>> node) {
     node->left = LeftRotate(node->left);
     return RightRotate(node);
   }
-
 
   std::shared_ptr<Node<T>> Insert(std::shared_ptr<Node<T>> node, const T& key) {
     if (node == nullptr) {
@@ -101,7 +100,7 @@ class AVL {
   }
 
   std::shared_ptr<Node<T>> FindNext(std::shared_ptr<Node<T>> node,
-                                 const T& value) {
+                                    const T& value) {
     if (node == nullptr) {
       return nullptr;
     }
