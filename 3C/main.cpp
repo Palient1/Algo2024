@@ -18,9 +18,9 @@ struct Node {
 
   Node(std::string key, std::string value)
       : key(std::move(key)),
-      value(std::move(value)),
-      left(nullptr),
-      right(nullptr) {}
+        value(std::move(value)),
+        left(nullptr),
+        right(nullptr) {}
 };
 
 template <typename T, typename Comparator = std::less<T>>
