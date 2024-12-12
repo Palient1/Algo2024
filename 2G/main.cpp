@@ -34,8 +34,8 @@ void Input(std::vector<int64_t>& vec) {
   }
 }
 
-void Output(const std::vector<int64_t>& vec) {
-  for (int64_t element : vec) {
+void Output(std::vector<int64_t>& vec) {
+  for (int64_t& element : vec) {
     std::cout << element << std::endl;
   }
 }
