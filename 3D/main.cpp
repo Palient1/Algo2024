@@ -4,6 +4,17 @@
 #include <random>
 #include <string>
 
+namespace RandomGenerator {
+  std::mt19937_64 generator(std::random_device{}());
+  std::uniform_int_distribution<int64_t> distribution(
+      std::numeric_limits<int64_t>::min(),
+      std::numeric_limits<int64_t>::max());
+
+  int64_t GeneratePriority() {
+    return distribution(generator);
+    }
+}
+
 template <typename T>
 struct Node;
 
@@ -19,17 +30,48 @@ struct Node {
   NodePtr<T> right;
 
   explicit Node(const T& key)
-      : key(key), priority(), size(1), left(nullptr), right(nullptr) {
-    std::mt19937_64 generator(std::random_device{}());
-    std::uniform_int_distribution<int64_t> distribution(
-        std::numeric_limits<int64_t>::min(),
-        std::numeric_limits<int64_t>::max());
-    priority = distribution(generator);
-  }
+      : key(key),
+      priority(RandomGenerator::GeneratePriority()),
+      size(1),
+      left(nullptr),
+      right(nullptr) {}
 };
 
 template <typename T, typename Comparator = std::less<T>>
 class Treap {
+ public:
+  Treap() : root_(nullptr) {}
+
+  void Insert(const T& key) {
+    if (!Exists(root_, key)) {
+      root_ = Insert(root_, key);
+    }
+  }
+
+  void Erase(const T& key) {
+    if (Exists(root_, key)) {
+      root_ = Erase(root_, key);
+    }
+  }
+
+  bool Exists(const T& key) const { return Exists(root_, key); }
+
+  T Next(const T& key) const {
+    T result = Next(root_, key);
+    return (result == std::numeric_limits<T>::max())
+           ? std::numeric_limits<T>::min()
+           : result;
+  }
+
+  T Prev(const T& key) const {
+    T result = Prev(root_, key);
+    return (result == std::numeric_limits<T>::min())
+           ? std::numeric_limits<T>::max()
+           : result;
+  }
+
+  T Kth(const T& index) const { return Kth(root_, index); }
+
  private:
   NodePtr<T> root_;
   Comparator comparator_;
@@ -138,39 +180,6 @@ class Treap {
     }
     return Kth(node->right, index - left_size - 1);
   }
-
- public:
-  Treap() : root_(nullptr) {}
-
-  void Insert(const T& key) {
-    if (!Exists(root_, key)) {
-      root_ = Insert(root_, key);
-    }
-  }
-
-  void Erase(const T& key) {
-    if (Exists(root_, key)) {
-      root_ = Erase(root_, key);
-    }
-  }
-
-  bool Exists(const T& key) const { return Exists(root_, key); }
-
-  T Next(const T& key) const {
-    T result = Next(root_, key);
-    return (result == std::numeric_limits<T>::max())
-               ? std::numeric_limits<T>::min()
-               : result;
-  }
-
-  T Prev(const T& key) const {
-    T result = Prev(root_, key);
-    return (result == std::numeric_limits<T>::min())
-               ? std::numeric_limits<T>::max()
-               : result;
-  }
-
-  T Kth(const T& index) const { return Kth(root_, index); }
 };
 
 void Solver() {
