@@ -11,20 +11,35 @@ using NodePtr = std::shared_ptr<Node<T>>;
 template <typename T>
 struct Node {
  public:
-  std::string key;
+  T key;
   std::string value;
   NodePtr<T> left;
   NodePtr<T> right;
 
-  Node(std::string key, std::string value)
-      : key(std::move(key)),
-        value(std::move(value)),
+  Node(const T& key, const std::string&  value)
+      : key(key),
+        value(value),
         left(nullptr),
         right(nullptr) {}
 };
 
 template <typename T, typename Comparator = std::less<T>>
 class SplayTree {
+ public:
+  SplayTree() : root_(nullptr) {}
+
+  std::string Find(const T& key) {
+    root_ = Find(key, root_);
+    if (root_ != nullptr && root_->key == key) {
+      return root_->value;
+    }
+    return "";
+  }
+
+  void Insert(const T& key, const std::string& value) {
+    root_ = Insert(key, value, root_);
+  }
+
  private:
   NodePtr<T> root_;
   Comparator comparator_;
@@ -45,7 +60,7 @@ class SplayTree {
     return temp_root;
   }
 
-  NodePtr<T> Splay(const std::string& key, NodePtr<T> node) {
+  NodePtr<T> Splay(const T& key, NodePtr<T> node) {
     if (node == nullptr || node->key == key) {
       return node;
     }
@@ -98,11 +113,11 @@ class SplayTree {
     return node;
   }
 
-  NodePtr<T> Find(const std::string& key, NodePtr<T> node) {
+  NodePtr<T> Find(const T& key, NodePtr<T> node) {
     return Splay(key, node);
   }
 
-  NodePtr<T> Insert(const std::string& key, const std::string& value,
+  NodePtr<T> Insert(const T& key, const std::string& value,
                     NodePtr<T> node) {
     if (node == nullptr) {
       return std::make_shared<Node<T>>(key, value);
@@ -124,21 +139,6 @@ class SplayTree {
       node->right = nullptr;
     }
     return new_node;
-  }
-
- public:
-  SplayTree() : root_(nullptr) {}
-
-  std::string Find(const std::string& key) {
-    root_ = Find(key, root_);
-    if (root_ != nullptr && root_->key == key) {
-      return root_->value;
-    }
-    return "";
-  }
-
-  void Insert(const std::string& key, const std::string& value) {
-    root_ = Insert(key, value, root_);
   }
 };
 
