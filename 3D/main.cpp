@@ -10,7 +10,7 @@ std::uniform_int_distribution<int64_t> distribution(
     std::numeric_limits<int64_t>::min(), std::numeric_limits<int64_t>::max());
 
 int64_t GeneratePriority() { return distribution(generator); }
-} // namespace RandomGenerator
+}  // namespace RandomGenerator
 
 template <typename T>
 struct Node;
