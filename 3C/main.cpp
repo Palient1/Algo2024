@@ -16,7 +16,7 @@ struct Node {
   NodePtr<T> left;
   NodePtr<T> right;
 
-  Node(const T& key, const std::string&  value)
+  Node(const T& key, const std::string& value)
       : key(key), value(value), left(nullptr), right(nullptr) {}
 };
 
