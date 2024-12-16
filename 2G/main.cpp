@@ -29,13 +29,13 @@ void Input(std::vector<int64_t>& vec) {
   size_t elements_amount;
   std::cin >> elements_amount;
   vec.resize(elements_amount);
-  for (int64_t elem : vec) {
+  for (int64_t& elem : vec) {
     std::cin >> elem;
   }
 }
 
-void Output(std::vector<int64_t>& vec) {
-  for (int64_t& element : vec) {
+void Output(const std::vector<int64_t>& vec) {
+  for (int64_t element : vec) {
     std::cout << element << std::endl;
   }
 }
