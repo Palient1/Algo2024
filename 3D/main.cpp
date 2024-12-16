@@ -5,15 +5,12 @@
 #include <string>
 
 namespace RandomGenerator {
-  std::mt19937_64 generator(std::random_device{}());
-  std::uniform_int_distribution<int64_t> distribution(
-      std::numeric_limits<int64_t>::min(),
-      std::numeric_limits<int64_t>::max());
+std::mt19937_64 generator(std::random_device{}());
+std::uniform_int_distribution<int64_t> distribution(
+    std::numeric_limits<int64_t>::min(), std::numeric_limits<int64_t>::max());
 
-  int64_t GeneratePriority() {
-    return distribution(generator);
-    }
-}
+int64_t GeneratePriority() { return distribution(generator); }
+} // namespace RandomGenerator
 
 template <typename T>
 struct Node;
@@ -31,10 +28,10 @@ struct Node {
 
   explicit Node(const T& key)
       : key(key),
-      priority(RandomGenerator::GeneratePriority()),
-      size(1),
-      left(nullptr),
-      right(nullptr) {}
+        priority(RandomGenerator::GeneratePriority()),
+        size(1),
+        left(nullptr),
+        right(nullptr) {}
 };
 
 template <typename T, typename Comparator = std::less<T>>
@@ -59,15 +56,15 @@ class Treap {
   T Next(const T& key) const {
     T result = Next(root_, key);
     return (result == std::numeric_limits<T>::max())
-           ? std::numeric_limits<T>::min()
-           : result;
+               ? std::numeric_limits<T>::min()
+               : result;
   }
 
   T Prev(const T& key) const {
     T result = Prev(root_, key);
     return (result == std::numeric_limits<T>::min())
-           ? std::numeric_limits<T>::max()
-           : result;
+               ? std::numeric_limits<T>::max()
+               : result;
   }
 
   T Kth(const T& index) const { return Kth(root_, index); }
