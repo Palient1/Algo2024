@@ -7,7 +7,7 @@
 template <typename T>
 struct Node;
 
-template<typename T>
+template <typename T>
 using NodePtr = std::shared_ptr<Node<T>>;
 
 template <typename T>
@@ -74,8 +74,7 @@ class AVL {
     return LeftRotate(node);
   }
 
-  static NodePtr<T> BigRightRotate(
-      NodePtr<T> node) {
+  static NodePtr<T> BigRightRotate(NodePtr<T> node) {
     node->left = LeftRotate(node->left);
     return RightRotate(node);
   }
