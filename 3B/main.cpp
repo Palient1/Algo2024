@@ -5,6 +5,12 @@
 // With usage of https://habr.com/ru/articles/150732/
 
 template <typename T>
+struct Node;
+
+template<typename T>
+using NodePtr = std::shared_ptr<Node<T>>;
+
+template <typename T>
 struct Node {
   T data;
   std::shared_ptr<Node> left;
@@ -13,22 +19,33 @@ struct Node {
   Node(const T& val) : data(val), left(nullptr), right(nullptr), height(1) {}
 };
 
-template <typename T>
+template <typename T, typename Comparator = std::less<T>>
 class AVL {
- private:
-  std::shared_ptr<Node<T>> root_;
+ public:
+  AVL() : root_(nullptr) {}
 
-  static size_t Height(std::shared_ptr<Node<T>> node) {
+  void Insert(const T& key) { root_ = Insert(root_, key); }
+
+  T Next(const T& value) {
+    NodePtr<T> result = FindNext(root_, value);
+    return (result != nullptr) ? result->data : -1;
+  }
+
+ private:
+  NodePtr<T> root_;
+  Comparator comparator_;
+
+  static size_t Height(NodePtr<T> node) {
     return node != nullptr ? node->height : 0;
   }
 
-  static int64_t GetBalance(std::shared_ptr<Node<T>> node) {
+  static int64_t GetBalance(NodePtr<T> node) {
     return node != nullptr ? Height(node->left) - Height(node->right) : 0;
   }
 
-  static std::shared_ptr<Node<T>> RightRotate(std::shared_ptr<Node<T>> node1) {
-    std::shared_ptr<Node<T>> node2 = node1->left;
-    std::shared_ptr<Node<T>> node3 = node2->right;
+  static NodePtr<T> RightRotate(NodePtr<T> node1) {
+    NodePtr<T> node2 = node1->left;
+    NodePtr<T> node3 = node2->right;
 
     node2->right = node1;
     node1->left = node3;
@@ -39,9 +56,9 @@ class AVL {
     return node2;
   }
 
-  static std::shared_ptr<Node<T>> LeftRotate(std::shared_ptr<Node<T>> node1) {
-    std::shared_ptr<Node<T>> node2 = node1->right;
-    std::shared_ptr<Node<T>> node3 = node2->left;
+  static NodePtr<T> LeftRotate(NodePtr<T> node1) {
+    NodePtr<T> node2 = node1->right;
+    NodePtr<T> node3 = node2->left;
 
     node2->left = node1;
     node1->right = node3;
@@ -52,73 +69,62 @@ class AVL {
     return node2;
   }
 
-  static std::shared_ptr<Node<T>> BigLeftRotate(std::shared_ptr<Node<T>> node) {
+  static NodePtr<T> BigLeftRotate(NodePtr<T> node) {
     node->right = RightRotate(node->right);
     return LeftRotate(node);
   }
 
-  static std::shared_ptr<Node<T>> BigRightRotate(
-      std::shared_ptr<Node<T>> node) {
+  static NodePtr<T> BigRightRotate(
+      NodePtr<T> node) {
     node->left = LeftRotate(node->left);
     return RightRotate(node);
   }
 
-  std::shared_ptr<Node<T>> Insert(std::shared_ptr<Node<T>> node, const T& key) {
+  NodePtr<T> Insert(NodePtr<T> node, const T& key) {
     if (node == nullptr) {
       return std::make_shared<Node<T>>(key);
     }
 
-    if (key < node->data) {
+    if (comparator_(key, node->data)) {
       node->left = Insert(node->left, key);
-    } else if (key > node->data) {
-      node->right = Insert(node->right, key);
-    } else {
+    } else if (key == node->data) {
       return node;
+    } else {
+      node->right = Insert(node->right, key);
     }
 
     node->height = 1 + std::max(Height(node->left), Height(node->right));
 
     int64_t balance = GetBalance(node);
 
-    if (balance > 1 && key < node->left->data) {
+    if (balance > 1 && comparator_(key, node->left->data)) {
       return RightRotate(node);
     }
 
-    if (balance < -1 && key > node->right->data) {
+    if (balance < -1 && !comparator_(key, node->right->data)) {
       return LeftRotate(node);
     }
 
-    if (balance > 1 && key > node->left->data) {
+    if (balance > 1 && !comparator_(key, node->left->data)) {
       return BigRightRotate(node);
     }
 
-    if (balance < -1 && key < node->right->data) {
+    if (balance < -1 && comparator_(key, node->right->data)) {
       return BigLeftRotate(node);
     }
 
     return node;
   }
 
-  std::shared_ptr<Node<T>> FindNext(std::shared_ptr<Node<T>> node,
-                                    const T& value) {
+  NodePtr<T> FindNext(NodePtr<T> node, const T& value) {
     if (node == nullptr) {
       return nullptr;
     }
     if (node->data >= value) {
-      std::shared_ptr<Node<T>> left_result = FindNext(node->left, value);
+      NodePtr<T> left_result = FindNext(node->left, value);
       return (left_result != nullptr) ? left_result : node;
     }
     return FindNext(node->right, value);
-  }
-
- public:
-  AVL() : root_(nullptr) {}
-
-  void Insert(const T& key) { root_ = Insert(root_, key); }
-
-  T Next(const T& value) {
-    std::shared_ptr<Node<T>> result = FindNext(root_, value);
-    return (result != nullptr) ? result->data : -1;
   }
 };
 
