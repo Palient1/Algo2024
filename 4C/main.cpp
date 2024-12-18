@@ -12,35 +12,41 @@ class FenwickTree {
             std::vector<T>(size + 1, 0)));
   }
 
-  void Update(size_t x, size_t y, size_t z, const T& delta) {
-    for (size_t xi = x; xi <= size_; xi += xi & -xi)
-      for (size_t yi = y; yi <= size_; yi += yi & -yi)
-        for (size_t zi = z; zi <= size_; zi += zi & -zi)
+  void Update(size_t x_coord, size_t y_coord, size_t z_coord, const T& delta) {
+    for (size_t xi = x_coord; xi <= size_; xi += xi & -xi) {
+      for (size_t yi = y_coord; yi <= size_; yi += yi & -yi) {
+        for (size_t zi = z_coord; zi <= size_; zi += zi & -zi) {
           vec_[xi][yi][zi] += delta;
+        }
+      }
+    }
   }
 
   T Sum(size_t x1, size_t y1, size_t z1,
         size_t x2, size_t y2, size_t z2) {
-    return Sum_(x2, y2, z2)
-        - Sum_(x1 - 1, y2, z2)
-        - Sum_(x2, y1 - 1, z2)
-        - Sum_(x2, y2, z1 - 1)
-        + Sum_(x1 - 1, y1 - 1, z2)
-        + Sum_(x1 - 1, y2, z1 - 1)
-        + Sum_(x2, y1 - 1, z1 - 1)
-        - Sum_(x1 - 1, y1 - 1, z1 - 1);
+    return SumFromFirst(x2, y2, z2)
+           - SumFromFirst(x1 - 1, y2, z2)
+           - SumFromFirst(x2, y1 - 1, z2)
+           - SumFromFirst(x2, y2, z1 - 1)
+           + SumFromFirst(x1 - 1, y1 - 1, z2)
+           + SumFromFirst(x1 - 1, y2, z1 - 1)
+           + SumFromFirst(x2, y1 - 1, z1 - 1)
+           - SumFromFirst(x1 - 1, y1 - 1, z1 - 1);
   }
 
  private:
   size_t size_;
   std::vector<std::vector<std::vector<T>>> vec_;
 
-  T Sum_(size_t x, size_t y, size_t z) {
+  T SumFromFirst(size_t x_coord, size_t y_coord, size_t z_coord) {
     T result = 0;
-    for (size_t xi = x; xi > 0; xi -= xi & -xi)
-      for (size_t yi = y; yi > 0; yi -= yi & -yi)
-        for (size_t zi = z; zi > 0; zi -= zi & -zi)
+    for (size_t xi = x_coord; xi > 0; xi -= xi & -xi) {
+      for (size_t yi = y_coord; yi > 0; yi -= yi & -yi) {
+        for (size_t zi = z_coord; zi > 0; zi -= zi & -zi) {
           result += vec_[xi][yi][zi];
+        }
+      }
+    }
     return result;
   }
 };
@@ -58,10 +64,12 @@ void Handler(FenwickTree<int64_t>& tree) {
     std::cin >> req;
 
     if (req == 1) {
-      size_t x, y, z;
-      int64_t k;
-      std::cin >> x >> y >> z >> k;
-      tree.Update(x + 1, y + 1, z + 1, k);
+      size_t x_coord;
+      size_t y_coord;
+      size_t z_coord;
+      int64_t delta;
+      std::cin >> x_coord >> y_coord >> z_coord >> delta;
+      tree.Update(x_coord + 1, y_coord + 1, z_coord + 1, delta);
     } else if (req == 2) {
       size_t x1, y1, z1, x2, y2, z2;
       std::cin >> x1 >> y1 >> z1 >> x2 >> y2 >> z2;
