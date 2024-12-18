@@ -71,7 +71,12 @@ void Handler(FenwickTree<int64_t>& tree) {
       std::cin >> x_coord >> y_coord >> z_coord >> delta;
       tree.Update(x_coord + 1, y_coord + 1, z_coord + 1, delta);
     } else if (req == 2) {
-      size_t x1, y1, z1, x2, y2, z2;
+      size_t x1;
+      size_t y1;
+      size_t z1;
+      size_t x2;
+      size_t y2;
+      size_t z2;
       std::cin >> x1 >> y1 >> z1 >> x2 >> y2 >> z2;
       std::cout << tree.Sum(x1 + 1, y1 + 1, z1 + 1,
                             x2 + 1, y2 + 1, z2 + 1) << "\n";
