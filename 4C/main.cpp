@@ -4,11 +4,12 @@
 
 struct Pos {
  public:
-  size_t x;
-  size_t y;
-  size_t z;
+  size_t x_coord;
+  size_t y_coord;
+  size_t z_coord;
 
-  Pos(size_t x, size_t y, size_t z) : x(x), y(y), z(z) {};
+  Pos(size_t x_coord, size_t y_coord, size_t z_coord)
+             : x_coord(x_coord), y_coord(y_coord), z_coord(z_coord) {};
 };
 
 template <typename T>
@@ -35,18 +36,18 @@ class FenwickTree {
   }
 
   T Sum(const Pos& pos1, const Pos& pos2) {
-    return SumFromFirst(pos2.x, pos2.y, pos2.z)
-           - SumFromFirst(pos1.x - 1, pos2.y, pos2.z)
-           - SumFromFirst(pos2.x, pos1.y - 1, pos2.z)
-           - SumFromFirst(pos2.x, pos2.y, pos1.z - 1)
-           + SumFromFirst(pos1.x - 1, pos1.y - 1, pos2.z)
-           + SumFromFirst(pos1.x - 1, pos2.y, pos1.z - 1)
-           + SumFromFirst(pos2.x, pos1.y - 1, pos1.z - 1)
-           - SumFromFirst(pos1.x - 1, pos1.y - 1, pos1.z - 1);
+    return SumFromFirst(pos2.x_coord, pos2.y_coord, pos2.z_coord)
+           - SumFromFirst(pos1.x_coord - 1, pos2.y_coord, pos2.z_coord)
+           - SumFromFirst(pos2.x_coord, pos1.y_coord - 1, pos2.z_coord)
+           - SumFromFirst(pos2.x_coord, pos2.y_coord, pos1.z_coord - 1)
+           + SumFromFirst(pos1.x_coord - 1, pos1.y_coord - 1, pos2.z_coord)
+           + SumFromFirst(pos1.x_coord - 1, pos2.y_coord, pos1.z_coord - 1)
+           + SumFromFirst(pos2.x_coord, pos1.y_coord - 1, pos1.z_coord - 1)
+           - SumFromFirst(pos1.x_coord - 1, pos1.y_coord - 1, pos1.z_coord - 1);
   }
 
  private:
-  size_t size_;
+  size_t size_ = 0;
   std::vector<std::vector<std::vector<T>>> vec_;
 
   T SumFromFirst(size_t x_coord, size_t y_coord, size_t z_coord) {
