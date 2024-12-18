@@ -2,14 +2,26 @@
 #include <iostream>
 #include <vector>
 
+struct Pos {
+ public:
+  size_t x;
+  size_t y;
+  size_t z;
+
+  Pos(size_t x, size_t y, size_t z) : x(x), y(y), z(z) {};
+};
+
 template <typename T>
 class FenwickTree {
  public:
+  FenwickTree() = default;
+
   // Size +1 to make indexation from 1
-  explicit FenwickTree(size_t size) : size_(size) {
+  void Resize(size_t size) {
     vec_ = std::vector<std::vector<std::vector<T>>>(size + 1,
-            std::vector<std::vector<T>>(size + 1,
-            std::vector<T>(size + 1, 0)));
+             std::vector<std::vector<T>>(size + 1,
+             std::vector<T>(size + 1, 0)));
+    size_ = size;
   }
 
   void Update(size_t x_coord, size_t y_coord, size_t z_coord, const T& delta) {
@@ -22,16 +34,15 @@ class FenwickTree {
     }
   }
 
-  T Sum(size_t x1, size_t y1, size_t z1,
-        size_t x2, size_t y2, size_t z2) {
-    return SumFromFirst(x2, y2, z2)
-           - SumFromFirst(x1 - 1, y2, z2)
-           - SumFromFirst(x2, y1 - 1, z2)
-           - SumFromFirst(x2, y2, z1 - 1)
-           + SumFromFirst(x1 - 1, y1 - 1, z2)
-           + SumFromFirst(x1 - 1, y2, z1 - 1)
-           + SumFromFirst(x2, y1 - 1, z1 - 1)
-           - SumFromFirst(x1 - 1, y1 - 1, z1 - 1);
+  T Sum(const Pos& pos1, const Pos& pos2) {
+    return SumFromFirst(pos2.x, pos2.y, pos2.z)
+           - SumFromFirst(pos1.x - 1, pos2.y, pos2.z)
+           - SumFromFirst(pos2.x, pos1.y - 1, pos2.z)
+           - SumFromFirst(pos2.x, pos2.y, pos1.z - 1)
+           + SumFromFirst(pos1.x - 1, pos1.y - 1, pos2.z)
+           + SumFromFirst(pos1.x - 1, pos2.y, pos1.z - 1)
+           + SumFromFirst(pos2.x, pos1.y - 1, pos1.z - 1)
+           - SumFromFirst(pos1.x - 1, pos1.y - 1, pos1.z - 1);
   }
 
  private:
@@ -51,11 +62,10 @@ class FenwickTree {
   }
 };
 
-FenwickTree<int64_t> Input() {
+void Input(FenwickTree<int64_t>& tree) {
   size_t size;
   std::cin >> size;
-  FenwickTree<int64_t> result(size);
-  return result;
+  tree.Resize(size);
 }
 
 void Handler(FenwickTree<int64_t>& tree) {
@@ -78,8 +88,9 @@ void Handler(FenwickTree<int64_t>& tree) {
       size_t y2;
       size_t z2;
       std::cin >> x1 >> y1 >> z1 >> x2 >> y2 >> z2;
-      std::cout << tree.Sum(x1 + 1, y1 + 1, z1 + 1,
-                            x2 + 1, y2 + 1, z2 + 1) << "\n";
+      Pos pos1(x1 + 1, y1 + 1, z1 + 1);
+      Pos pos2(x2 + 1, y2 + 1, z2 + 1);
+      std::cout << tree.Sum(pos1, pos2) << "\n";
     } else if (req == 3) {
       break;
     }
@@ -87,7 +98,8 @@ void Handler(FenwickTree<int64_t>& tree) {
 }
 
 int main() {
-  FenwickTree<int64_t> tree = Input();
+  FenwickTree<int64_t> tree;
+  Input(tree);
 
   Handler(tree);
 
