@@ -1,26 +1,26 @@
+#include <algorithm>
 #include <iostream>
 #include <list>
+#include <ranges>
 #include <vector>
 
 template <typename T, typename HashFn = std::hash<T>>
 class HashTable {
  public:
-  explicit HashTable() : hash_fn_(), size_(0), cap_(default_size) {
+  explicit HashTable() : hash_fn_(), size_(0), cap_(kDefaultSize) {
     vec_.resize(cap_);
   }
 
   bool Find(const T& value) {
     size_t index = hash_fn_(value) % cap_;
-    for (const T& item : vec_[index]) {
-      if (item == value) {
-        return true;
-      }
+    if (std::ranges::any_of(vec_[index], [&value](const T& item) { return item == value; })) {
+      return true;
     }
     return false;
   }
 
   void Add(const T& value) {
-    if ((size_ + 1) > static_cast<size_t>(rehash_size_ * cap_)) {
+    if ((size_ + 1) > static_cast<size_t>(kRehashSize * cap_)) {
       Resize();
     }
 
@@ -47,8 +47,8 @@ class HashTable {
   }
 
  private:
-  static const size_t default_size = 8;
-  constexpr static const double rehash_size_ = 0.75;
+  static const size_t kDefaultSize = 8;
+  constexpr static const double kRehashSize = 0.75;
 
   HashFn hash_fn_;
   size_t size_;
@@ -58,16 +58,16 @@ class HashTable {
   void Resize() {
     size_t old_cap = cap_;
     cap_ *= 2;
-    std::vector<std::list<T>> new_vec_(cap_);
+    std::vector<std::list<T>> new_vec(cap_);
 
     for (size_t i = 0; i < old_cap; ++i) {
       for (const T& value : vec_[i]) {
         size_t new_index = hash_fn_(value) % cap_;
-        new_vec_[new_index].push_back(value);
+        new_vec[new_index].push_back(value);
       }
     }
 
-    vec_ = std::move(new_vec_);
+    vec_ = std::move(new_vec);
   }
 };
 
