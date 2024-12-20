@@ -39,10 +39,10 @@ class SparseTable {
       return vec[st_[left][1].second];
     }
 
-    size_t j = log_[right - left + 1];
+    size_t j_ind = log_[right - left + 1];
 
-    std::pair<size_t, size_t> res = Merge(st_[left][j],
-                                          st_[right - (1LL << j) + 1][j], vec);
+    std::pair<size_t, size_t> res = Merge(st_[left][j_ind],
+                                          st_[right - (1LL << j_ind) + 1][j_ind], vec);
     return vec[res.second];
   }
 
@@ -59,13 +59,14 @@ class SparseTable {
 
     RemoveDuplicates(nums);
 
-    std::sort(nums.begin(), nums.end(), [&vec](size_t a, size_t b) {
-      if (a == std::numeric_limits<size_t>::max()) {
+    std::sort(nums.begin(), nums.end(), [&vec](size_t ind1, size_t ind2) {
+      if (ind1 == std::numeric_limits<size_t>::max()) {
         return false;
-      } else if (b == std::numeric_limits<size_t>::max()) {
+      }
+      if (ind2 == std::numeric_limits<size_t>::max()) {
         return true;
       }
-      return vec[a] < vec[b];
+      return vec[ind1] < vec[ind2];
     });
 
     if (nums.size() > 1) {
@@ -102,7 +103,8 @@ void HandleRequests(size_t request_amount,
                     SparseTable<int64_t>& st,
                     std::vector<int64_t>& vec) {
   for (size_t i = 0; i < request_amount; ++i) {
-    size_t left, right;
+    size_t left;
+    size_t right;
     std::cin >> left >> right;
     std::cout << st.Request(left - 1, right - 1, vec) << "\n";
   }
