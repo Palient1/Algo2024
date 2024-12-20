@@ -26,9 +26,9 @@ class SparseTable {
       st_[i][0] = {i, std::numeric_limits<size_t>::max()};
     }
 
-    for (size_t j = 1; (1LL << j) <= size; ++j) {
-      for (size_t i = 0; i + (1LL << j) <= size; ++i) {
-        st_[i][j] = Merge(st_[i][j - 1], st_[i + (1LL << (j - 1))][j - 1], vec);
+    for (size_t j = 1; (1UL << j) <= size; ++j) {
+      for (size_t i = 0; i + (1UL << j) <= size; ++i) {
+        st_[i][j] = Merge(st_[i][j - 1], st_[i + (1UL << (j - 1))][j - 1], vec);
       }
     }
   }
@@ -41,7 +41,7 @@ class SparseTable {
     size_t j_ind = log_[right - left + 1];
 
     std::pair<size_t, size_t> res =
-        Merge(st_[left][j_ind], st_[right - (1LL << j_ind) + 1][j_ind], vec);
+        Merge(st_[left][j_ind], st_[right - (1UL << j_ind) + 1][j_ind], vec);
     return vec[res.second];
   }
 
