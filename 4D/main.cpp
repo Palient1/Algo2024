@@ -13,9 +13,8 @@ class SparseTable {
     size_t logs_amount = static_cast<size_t>(std::log2(size) + 1);
 
     st_.assign(size, std::vector<std::pair<size_t, size_t>>(
-                            logs_amount, {std::numeric_limits<size_t>::max(),
-                                          std::numeric_limits<size_t>::max()})
-    );
+                         logs_amount, {std::numeric_limits<size_t>::max(),
+                                       std::numeric_limits<size_t>::max()}));
 
     log_.assign(size + 1, 0);
     for (size_t i = 2; i <= size; ++i) {
