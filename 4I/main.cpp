@@ -13,8 +13,8 @@ class HashTable {
 
   bool Find(const T& value) {
     size_t index = hash_fn_(value) % cap_;
-    return (std::ranges::any_of(vec_[index],
-                                [&value](const T& item) { return item == value; }));
+    return (std::ranges::any_of(
+        vec_[index], [&value](const T& item) { return item == value; }));
   }
 
   void Add(const T& value) {
