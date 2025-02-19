@@ -1,8 +1,8 @@
-#include <iostream>
 #include <cstdint>
-#include <vector>
+#include <iostream>
 #include <set>
 #include <stack>
+#include <vector>
 
 enum Colors {
   White,
@@ -13,7 +13,7 @@ class Graph {
   std::vector<Colors> colors_;
   std::vector<std::set<int64_t>> vert_;
 
-  void dfs(std::stack<int64_t>& stack, std::vector<std::vector<int64_t>>& indexes) {
+  void Dfs(std::stack<int64_t>& stack, std::vector<std::vector<int64_t>>& indexes) {
     while(!stack.empty()) {
       int64_t temp_root = stack.top();
 
@@ -73,13 +73,14 @@ size_t NotEmpty(const std::vector<std::vector<int64_t>>& vec) {
 }
 
 void Input(Graph& graph) {
-  int64_t N, M;
-  std::cin >> N >> M;
+  int64_t Vertices, Edges;
+  std::cin >> Vertices >> Edges;
 
-  graph = Graph(N);
+  graph = Graph(Vertices);
 
-  for (int64_t i = 0; i < M; ++i) {
-    int64_t v1, v2;
+  for (int64_t i = 0; i < Edges; ++i) {
+    int64_t v1;
+    int64_t v2;
     std::cin >> v1 >> v2;
     graph.AddNeighbour(v1 - 1, v2 - 1);
   }
