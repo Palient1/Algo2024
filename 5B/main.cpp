@@ -56,7 +56,7 @@ class Graph {
       stack.push(root);
       result.emplace_back();
 
-       dfs(stack, result);
+       Dfs(stack, result);
     }
     return result;
   }
@@ -73,7 +73,8 @@ size_t NotEmpty(const std::vector<std::vector<int64_t>>& vec) {
 }
 
 void Input(Graph& graph) {
-  int64_t Vertices, Edges;
+  int64_t Vertices;
+  int64_t Edges;
   std::cin >> Vertices >> Edges;
 
   graph = Graph(Vertices);
