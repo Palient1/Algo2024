@@ -49,9 +49,9 @@ class Graph {
     std::vector<std::vector<int64_t>> result;
     std::stack<int64_t> stack;
 
-    for (int64_t root = 0; root < vert_.size(); ++root) {
+    for (size_t root = 0; root < vert_.size(); ++root) {
       stack = {};
-      stack.push(root);
+      stack.push(static_cast<int64_t>(root));
       result.emplace_back();
 
       Dfs(stack, result);
