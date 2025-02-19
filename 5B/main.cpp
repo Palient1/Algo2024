@@ -73,13 +73,13 @@ size_t NotEmpty(const std::vector<std::vector<int64_t>>& vec) {
 }
 
 void Input(Graph& graph) {
-  int64_t Vertices;
-  int64_t Edges;
-  std::cin >> Vertices >> Edges;
+  int64_t vertices;
+  int64_t edges;
+  std::cin >> vertices >> edges;
 
-  graph = Graph(Vertices);
+  graph = Graph(vertices);
 
-  for (int64_t i = 0; i < Edges; ++i) {
+  for (int64_t i = 0; i < edges; ++i) {
     int64_t v1;
     int64_t v2;
     std::cin >> v1 >> v2;
