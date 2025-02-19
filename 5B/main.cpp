@@ -12,7 +12,7 @@ class Graph {
 
   void Dfs(std::stack<int64_t>& stack,
            std::vector<std::vector<int64_t>>& indexes) {
-    while(!stack.empty()) {
+    while (!stack.empty()) {
       int64_t temp_root = stack.top();
 
       if (colors_[temp_root] == Gray) {
