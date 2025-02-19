@@ -4,16 +4,14 @@
 #include <stack>
 #include <vector>
 
-enum Colors {
-  White,
-  Gray
-};
+enum Colors { White, Gray };
 
 class Graph {
   std::vector<Colors> colors_;
   std::vector<std::set<int64_t>> vert_;
 
-  void Dfs(std::stack<int64_t>& stack, std::vector<std::vector<int64_t>>& indexes) {
+  void Dfs(std::stack<int64_t>& stack,
+           std::vector<std::vector<int64_t>>& indexes) {
     while(!stack.empty()) {
       int64_t temp_root = stack.top();
 
@@ -35,8 +33,8 @@ class Graph {
 
  public:
   Graph() = default;
-  explicit Graph(const int64_t& amount) : colors_(amount, White),
-                                          vert_(amount) {}
+  explicit Graph(const int64_t& amount)
+      : colors_(amount, White), vert_(amount) {}
 
   void AddNeighbour(const int64_t& vert, const int64_t& neighbour) {
     vert_[vert].insert(neighbour);
@@ -56,7 +54,7 @@ class Graph {
       stack.push(root);
       result.emplace_back();
 
-       Dfs(stack, result);
+      Dfs(stack, result);
     }
     return result;
   }
