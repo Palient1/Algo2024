@@ -1,15 +1,15 @@
-#include <iostream>
-#include <cstdint>
-#include <vector>
-#include <set>
-#include <stack>
 #include <algorithm>
+#include <cstdint>
+#include <iostream>
 #include <map>
+#include <set>
 #include <span>
+#include <stack>
+#include <vector>
 
 enum Colors { White, Gray, Black };
 
-template<typename Vertex, typename Edge>
+template <typename Vertex, typename Edge>
 class AbstractGraph {
  public:
   virtual ~AbstractGraph() = default;
@@ -26,20 +26,17 @@ class DirectedGraph : public AbstractGraph<Vertex, Edge> {
 
  public:
   DirectedGraph() = default;
-  explicit DirectedGraph(const size_t& vert_amount) : vert_count_(vert_amount) {}
+  explicit DirectedGraph(const size_t& vert_amount)
+      : vert_count_(vert_amount) {}
 
   void AddNeighbour(const Vertex& v1, const Vertex& v2) {
     adjacency_[v1].push_back(v2);
     ++edge_count_;
   }
 
-  size_t GetVertexCount() const override {
-    return vert_count_;
-  }
+  size_t GetVertexCount() const override { return vert_count_; }
 
-  size_t GetEdgeCount() const override {
-    return edge_count_;
-  }
+  size_t GetEdgeCount() const override { return edge_count_; }
 
   std::span<const Vertex> GetNeighbors(const Vertex& vertex) const override {
     static std::vector<Vertex> empty;
@@ -76,9 +73,7 @@ class TopSortVisitor : public AbstractVisitor<Vertex, Edge> {
     return colors_.contains(vertex) && colors_.at(vertex) != White;
   }
 
-  std::vector<Vertex> GetOrder() const {
-    return order_;
-  }
+  std::vector<Vertex> GetOrder() const { return order_; }
 };
 
 template <typename Vertex, typename Edge = std::pair<Vertex, Vertex>>
@@ -101,17 +96,14 @@ class SCCVisitor : public AbstractVisitor<Vertex, Edge> {
     return colors_.contains(vertex) && colors_.at(vertex) != White;
   }
 
-  void StartNewComponent() {
-    components_.emplace_back();
-  }
+  void StartNewComponent() { components_.emplace_back(); }
 
-  std::vector<std::vector<Vertex>> GetComponents() const {
-    return components_;
-  }
+  std::vector<std::vector<Vertex>> GetComponents() const { return components_; }
 };
 
 template <typename Vertex, typename Edge>
-void DFS(const AbstractGraph<Vertex, Edge>& graph, const Vertex& start, AbstractVisitor<Vertex, Edge>& visitor) {
+void DFS(const AbstractGraph<Vertex, Edge>& graph, const Vertex& start,
+         AbstractVisitor<Vertex, Edge>& visitor) {
   std::stack<Vertex> stack;
   stack.push(start);
 
