@@ -125,7 +125,8 @@ void DFS(const AbstractGraph<Vertex, Edge>& graph, const Vertex& start,
 
 std::vector<std::vector<int64_t>> SCC(DirectedGraph<int64_t>& graph) {
   TopSortVisitor<int64_t> top_sort_visitor;
-  for (int64_t root = 0; root < graph.GetVertexCount(); ++root) {
+  for (int64_t root = 0; static_cast<size_t>(root) < graph.GetVertexCount();
+       ++root) {
     if (!top_sort_visitor.IsVisited(root)) {
       DFS(graph, root, top_sort_visitor);
     }
