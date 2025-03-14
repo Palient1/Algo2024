@@ -1,14 +1,14 @@
 #include <cstdint>
 #include <iostream>
-#include <set>
-#include <stack>
-#include <span>
 #include <map>
+#include <set>
+#include <span>
+#include <stack>
 #include <vector>
 
 enum Colors { White, Gray };
 
-template<typename Vertex, typename Edge>
+template <typename Vertex, typename Edge>
 class AbstractGraph {
  public:
   virtual ~AbstractGraph() = default;
@@ -33,13 +33,9 @@ class Graph : public AbstractGraph<Vertex, Edge> {
     ++edge_count_;
   }
 
-  size_t GetVertexCount() const override {
-    return vert_count_;
-  }
+  size_t GetVertexCount() const override { return vert_count_; }
 
-  size_t GetEdgeCount() const override {
-    return edge_count_;
-  }
+  size_t GetEdgeCount() const override { return edge_count_; }
 
   std::span<const Vertex> GetNeighbors(const Vertex& vertex) const override {
     static std::vector<Vertex> empty;
@@ -64,7 +60,6 @@ class Visitor : public AbstractVisitor<Vertex, Edge> {
   std::vector<std::vector<Vertex>> components_;
 
  public:
-
   void DiscoverVertex(const Vertex& vertex) override {
     colors_[vertex] = Gray;
     components_.back().push_back(vertex);
@@ -74,9 +69,7 @@ class Visitor : public AbstractVisitor<Vertex, Edge> {
 
   void ExamineEdge(const Edge& edge) override {}
 
-  void StartNewComponent() {
-    components_.emplace_back();
-  }
+  void StartNewComponent() { components_.emplace_back(); }
 
   bool IsVisited(const Vertex& vertex) const override {
     return colors_.contains(vertex) && colors_.at(vertex) == Gray;
@@ -88,7 +81,8 @@ class Visitor : public AbstractVisitor<Vertex, Edge> {
 };
 
 template <typename Vertex, typename Edge>
-void DFS(const AbstractGraph<Vertex, Edge>& graph, const Vertex& start, AbstractVisitor<Vertex, Edge>& visitor) {
+void DFS(const AbstractGraph<Vertex, Edge>& graph, const Vertex& start,
+         AbstractVisitor<Vertex, Edge>& visitor) {
   std::stack<Vertex> stack;
   stack.push(start);
 
