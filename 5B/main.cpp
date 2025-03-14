@@ -44,18 +44,16 @@ class Graph : public AbstractGraph<Vertex, Edge> {
   }
 };
 
-template <typename Vertex, typename Edge>
+template <typename Vertex>
 class AbstractVisitor {
  public:
   virtual ~AbstractVisitor() = default;
   virtual void DiscoverVertex(const Vertex&) = 0;
-  virtual void FinishVertex(const Vertex&) = 0;
-  virtual void ExamineEdge(const Edge&) = 0;
   virtual bool IsVisited(const Vertex&) const = 0;
 };
 
 template <typename Vertex, typename Edge = std::pair<Vertex, Vertex>>
-class Visitor : public AbstractVisitor<Vertex, Edge> {
+class Visitor : public AbstractVisitor<Vertex> {
   std::map<Vertex, Colors> colors_;
   std::vector<std::vector<Vertex>> components_;
 
@@ -64,10 +62,6 @@ class Visitor : public AbstractVisitor<Vertex, Edge> {
     colors_[vertex] = Gray;
     components_.back().push_back(vertex);
   }
-
-  void FinishVertex(const Vertex& vert) override {}
-
-  void ExamineEdge(const Edge& edge) override {}
 
   void StartNewComponent() { components_.emplace_back(); }
 
@@ -82,7 +76,7 @@ class Visitor : public AbstractVisitor<Vertex, Edge> {
 
 template <typename Vertex, typename Edge>
 void DFS(const AbstractGraph<Vertex, Edge>& graph, const Vertex& start,
-         AbstractVisitor<Vertex, Edge>& visitor) {
+         AbstractVisitor<Vertex>& visitor) {
   std::stack<Vertex> stack;
   stack.push(start);
 
@@ -104,7 +98,7 @@ void DFS(const AbstractGraph<Vertex, Edge>& graph, const Vertex& start,
 std::vector<std::vector<int64_t>> Solution(Graph<int64_t>& graph) {
   Visitor<int64_t> visitor;
 
-  for (int64_t root = 0; root < graph.GetVertexCount(); ++root) {
+  for (int64_t root = 0; static_cast<size_t>(root) < graph.GetVertexCount(); ++root) {
     if (!visitor.IsVisited(root) || graph.GetNeighbors(root).empty()) {
       visitor.StartNewComponent();
       DFS(graph, root, visitor);
@@ -130,7 +124,7 @@ void Input(Graph<int64_t>& graph) {
   std::cin >> vertices >> edges;
 
   graph = Graph<int64_t>(vertices);
-  for (int64_t i = 0; i < edges; ++i) {
+  for (size_t i = 0; i < edges; ++i) {
     int64_t v1;
     int64_t v2;
     std::cin >> v1 >> v2;
