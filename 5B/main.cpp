@@ -70,16 +70,16 @@ class Visitor : public AbstractVisitor<Vertex, Edge> {
     components_.back().push_back(vertex);
   }
 
-  void FinishVertex(const Vertex&) override {}
+  void FinishVertex(const Vertex& vert) override {}
 
-  void ExamineEdge(const Edge&) override {}
+  void ExamineEdge(const Edge& edge) override {}
 
   void StartNewComponent() {
     components_.emplace_back();
   }
 
   bool IsVisited(const Vertex& vertex) const override {
-    return colors_.count(vertex) && colors_.at(vertex) == Gray;
+    return colors_.contains(vertex) && colors_.at(vertex) == Gray;
   }
 
   const std::vector<std::vector<Vertex>>& GetComponents() const {
@@ -131,12 +131,14 @@ size_t NotEmpty(const std::vector<std::vector<int64_t>>& vec) {
 }
 
 void Input(Graph<int64_t>& graph) {
-  size_t vertices, edges;
+  size_t vertices;
+  size_t edges;
   std::cin >> vertices >> edges;
 
   graph = Graph<int64_t>(vertices);
   for (int64_t i = 0; i < edges; ++i) {
-    int64_t v1, v2;
+    int64_t v1;
+    int64_t v2;
     std::cin >> v1 >> v2;
     graph.AddNeighbour(v1 - 1, v2 - 1);
   }
