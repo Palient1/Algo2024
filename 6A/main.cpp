@@ -44,7 +44,6 @@ class Graph {
 class AbstractVisitor {
  public:
   virtual void DiscoverEdge(const size_t&, const size_t&, const size_t&) = 0;
-  virtual void FinishVertex(const size_t&) = 0;
   virtual void SetStart(const size_t&) = 0;
 };
 
@@ -61,8 +60,6 @@ class DijkstraVisitor : public AbstractVisitor {
       pq_.emplace(dist_[to], to);
     }
   }
-
-  void FinishVertex(const Vertex& vertex) {}
 
   void SetStart(const Vertex& start) {
     dist_[start] = 0;
@@ -97,8 +94,6 @@ void Dijkstra(const Graph<Vertex, Edge>& graph, const Vertex& start,
     for (const auto& edge : graph.GetNeighbors(vertex)) {
       visitor.DiscoverEdge(vertex, edge.to, edge.GetWeight());
     }
-
-    visitor.FinishVertex(vertex);
   }
 }
 
