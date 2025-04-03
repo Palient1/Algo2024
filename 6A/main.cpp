@@ -1,8 +1,8 @@
 #include <iostream>
-#include <vector>
-#include <queue>
 #include <map>
+#include <queue>
 #include <span>
+#include <vector>
 
 const size_t kINF = 2009000999;
 
@@ -41,7 +41,6 @@ class Graph {
   size_t vert_count_ = 0;
 };
 
-
 class AbstractVisitor {
  public:
   virtual void DiscoverEdge(const size_t&, const size_t&, const size_t&) = 0;
@@ -52,9 +51,11 @@ class AbstractVisitor {
 template <typename Vertex, typename Edge>
 class DijkstraVisitor : public AbstractVisitor {
  public:
-  explicit DijkstraVisitor(const size_t& vertex_count) : dist_(vertex_count, kINF) {}
+  explicit DijkstraVisitor(const size_t& vertex_count)
+      : dist_(vertex_count, kINF) {}
 
-  void DiscoverEdge(const Vertex& from, const Vertex& to, const size_t& weight) {
+  void DiscoverEdge(const Vertex& from, const Vertex& to,
+                    const size_t& weight) {
     if (dist_[to] > dist_[from] + weight) {
       dist_[to] = dist_[from] + weight;
       pq_.emplace(dist_[to], to);
@@ -72,23 +73,26 @@ class DijkstraVisitor : public AbstractVisitor {
 
  private:
   std::priority_queue<std::pair<size_t, Vertex>,
-                      std::vector<std::pair<size_t, Vertex>>,
-                      std::greater<>> pq_;
+                      std::vector<std::pair<size_t, Vertex>>, std::greater<>>
+      pq_;
   std::vector<size_t> dist_;
 
-  template<typename V, typename E>
+  template <typename V, typename E>
   friend void Dijkstra(const Graph<V, E>&, const V&, DijkstraVisitor<V, E>&);
 };
 
 template <typename Vertex, typename Edge>
-void Dijkstra(const Graph<Vertex, Edge>& graph, const Vertex& start, DijkstraVisitor<Vertex, Edge>& visitor) {
+void Dijkstra(const Graph<Vertex, Edge>& graph, const Vertex& start,
+              DijkstraVisitor<Vertex, Edge>& visitor) {
   visitor.SetStart(start);
 
   while (!visitor.pq_.empty()) {
     auto [cur_dist, vertex] = visitor.pq_.top();
     visitor.pq_.pop();
 
-    if (cur_dist > visitor.dist_[vertex]) { continue; }
+    if (cur_dist > visitor.dist_[vertex]) {
+      continue;
+    }
 
     for (const auto& edge : graph.GetNeighbors(vertex)) {
       visitor.DiscoverEdge(vertex, edge.to, edge.GetWeight());
@@ -129,6 +133,4 @@ void Solution() {
   }
 }
 
-int main() {
-  Solution();
-}
+int main() { Solution(); }
