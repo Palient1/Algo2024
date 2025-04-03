@@ -88,7 +88,7 @@ void Dijkstra(const Graph<Vertex, Edge>& graph, const Vertex& start, DijkstraVis
     auto [cur_dist, vertex] = visitor.pq_.top();
     visitor.pq_.pop();
 
-    if (cur_dist > visitor.dist_[vertex]) continue;
+    if (cur_dist > visitor.dist_[vertex]) { continue; }
 
     for (const auto& edge : graph.GetNeighbors(vertex)) {
       visitor.DiscoverEdge(vertex, edge.to, edge.GetWeight());
