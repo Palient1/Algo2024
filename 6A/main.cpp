@@ -13,7 +13,7 @@ struct Edge {
   Weight weight;
 
   Edge(const Vertex& from, const Vertex& to, const Weight& weight)
-  : from(from), to(to), weight(weight) {}
+      : from(from), to(to), weight(weight) {}
 
   size_t GetWeight() const { return weight; }
 };
