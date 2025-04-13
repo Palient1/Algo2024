@@ -6,24 +6,29 @@
 
 const size_t kINF = 2009000999;
 
-template <typename Vertex>
+template <typename Vertex, typename Weight = size_t>
 struct Edge {
+  Vertex from;
   Vertex to;
-  size_t weight;
+  Weight weight;
 
-  Edge(const Vertex& to, const size_t& weight) : to(to), weight(weight) {}
+  Edge(const Vertex& from, const Vertex& to, const Weight& weight)
+  : from(from), to(to), weight(weight) {}
 
   size_t GetWeight() const { return weight; }
 };
 
-template <typename Vertex, typename Edge>
+template <typename Vertex>
 class Graph {
  public:
+  using VertexT = Vertex;
+  using EdgeT = Edge<VertexT>;
+
   Graph(const size_t& vertices) : adjacency_(vertices), vert_count_(vertices) {}
 
   void AddEdge(const Vertex& from, const Vertex& to, const size_t& weight) {
-    adjacency_[from].emplace_back(to, weight);
-    adjacency_[to].emplace_back(from, weight);
+    adjacency_[from].emplace_back(from, to, weight);
+    adjacency_[to].emplace_back(to, from, weight);
     ++edge_count_;
   }
 
@@ -31,12 +36,12 @@ class Graph {
 
   size_t GetEdgeCount() const { return edge_count_; }
 
-  std::span<const Edge> GetNeighbors(const size_t& vertex) const {
-    return std::span<const Edge>(adjacency_[vertex]);
+  std::span<const EdgeT> GetNeighbors(const size_t& vertex) const {
+    return std::span<const EdgeT>(adjacency_[vertex]);
   }
 
  private:
-  std::vector<std::vector<Edge>> adjacency_;
+  std::vector<std::vector<EdgeT>> adjacency_;
   size_t edge_count_ = 0;
   size_t vert_count_ = 0;
 };
@@ -47,7 +52,7 @@ class AbstractVisitor {
   virtual void SetStart(const size_t&) = 0;
 };
 
-template <typename Vertex, typename Edge>
+template <typename Vertex>
 class DijkstraVisitor : public AbstractVisitor {
  public:
   explicit DijkstraVisitor(const size_t& vertex_count)
@@ -74,13 +79,13 @@ class DijkstraVisitor : public AbstractVisitor {
       pq_;
   std::vector<size_t> dist_;
 
-  template <typename V, typename E>
-  friend void Dijkstra(const Graph<V, E>&, const V&, DijkstraVisitor<V, E>&);
+  template <typename Graph, typename Visitor>
+  friend void Dijkstra(const Graph&, const Graph::VertexT&, Visitor&);
 };
 
-template <typename Vertex, typename Edge>
-void Dijkstra(const Graph<Vertex, Edge>& graph, const Vertex& start,
-              DijkstraVisitor<Vertex, Edge>& visitor) {
+template <typename Graph, typename Visitor>
+void Dijkstra(const Graph& graph, const typename Graph::VertexT& start,
+              Visitor& visitor) {
   visitor.SetStart(start);
 
   while (!visitor.pq_.empty()) {
@@ -106,7 +111,7 @@ void Solution() {
     size_t edges;
     std::cin >> verts >> edges;
 
-    Graph<size_t, Edge<size_t>> graph(verts);
+    Graph<size_t> graph(verts);
     for (size_t i = 0; i < edges; ++i) {
       size_t from;
       size_t to;
@@ -118,7 +123,7 @@ void Solution() {
     size_t start;
     std::cin >> start;
 
-    DijkstraVisitor<size_t, Edge<size_t>> visitor(verts);
+    DijkstraVisitor<size_t> visitor(verts);
     Dijkstra(graph, start, visitor);
 
     for (size_t dist : visitor.GetDistances()) {
