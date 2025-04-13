@@ -6,19 +6,39 @@
 #include <stack>
 #include <vector>
 
-enum Colors { White, Gray };
+enum Colors {
+  White,
+  Gray,
+  Black
+};
 
-template <typename Vertex, typename Edge>
+template <typename Vertex>
+class Edge {
+  Vertex GetStart() const {
+    return data_.first;
+  }
+  Vertex GetTarget() const {
+    return data_.second;
+  }
+
+ private:
+  std::pair<Vertex, Vertex> data_;
+};
+
+template <typename Vertex>
 class AbstractGraph {
  public:
+  using VertexT = Vertex;
+  using EdgeT = Edge<VertexT>;
+
   virtual ~AbstractGraph() = default;
   virtual size_t GetVertexCount() const = 0;
   virtual size_t GetEdgeCount() const = 0;
   virtual std::span<const Vertex> GetNeighbors(const Vertex&) const = 0;
 };
 
-template <typename Vertex, typename Edge = std::pair<Vertex, Vertex>>
-class Graph : public AbstractGraph<Vertex, Edge> {
+template <typename Vertex>
+class Graph : public AbstractGraph<Vertex> {
   std::map<Vertex, std::vector<Vertex>> adjacency_;
   size_t edge_count_ = 0;
   size_t vert_count_ = 0;
@@ -52,7 +72,7 @@ class AbstractVisitor {
   virtual bool IsVisited(const Vertex&) const = 0;
 };
 
-template <typename Vertex, typename Edge = std::pair<Vertex, Vertex>>
+template <typename Vertex>
 class Visitor : public AbstractVisitor<Vertex> {
   std::map<Vertex, Colors> colors_;
   std::vector<std::vector<Vertex>> components_;
@@ -74,19 +94,19 @@ class Visitor : public AbstractVisitor<Vertex> {
   }
 };
 
-template <typename Vertex, typename Edge>
-void DFS(const AbstractGraph<Vertex, Edge>& graph, const Vertex& start,
-         AbstractVisitor<Vertex>& visitor) {
-  std::stack<Vertex> stack;
+template <typename Graph, typename Visitor>
+void DFS(const Graph& graph, const typename Graph::VertexT& start,
+         Visitor& visitor) {
+  std::stack<typename Graph::VertexT> stack;
   stack.push(start);
 
   while (!stack.empty()) {
-    Vertex vert = stack.top();
+    typename Graph::VertexT vert = stack.top();
     stack.pop();
 
     if (!visitor.IsVisited(vert)) {
       visitor.DiscoverVertex(vert);
-      for (const Vertex& neighbor : graph.GetNeighbors(vert)) {
+      for (const typename Graph::VertexT& neighbor : graph.GetNeighbors(vert)) {
         if (!visitor.IsVisited(neighbor)) {
           stack.push(neighbor);
         }
