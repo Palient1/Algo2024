@@ -18,6 +18,7 @@ struct Edge {
 
   const Vertex& GetStart() const { return vertices_.first; }
   const Vertex& GetTarget() const { return vertices_.second; }
+
  private:
   std::pair<Vertex, Vertex> vertices_;
 };
