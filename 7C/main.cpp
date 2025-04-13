@@ -10,17 +10,16 @@ class DSU {
       : ancestors_(vert_amount, 0),
         ranks_(vert_amount, 0),
         ancestor_amount_(vert_amount) {
-    for(size_t i = 0; i < vert_amount; ++i) {
+    for (size_t i = 0; i < vert_amount; ++i) {
       ancestors_[i] = i;
     }
   }
 
-  void AddValue(const T& vert1, const T& vert2,
-                const size_t& weight = 0) {
+  void AddValue(const T& vert1, const T& vert2, const size_t& weight = 0) {
     Unite(vert1, vert2, weight);
   }
 
-  bool AreSame(const T& vert1, const T& vert2){
+  bool AreSame(const T& vert1, const T& vert2) {
     return FindSet(vert1) == FindSet(vert2);
   }
 
@@ -36,11 +35,10 @@ class DSU {
     return ancestors_[elem];
   }
 
-  void Unite(const T& vert1, const T& vert2,
-             const size_t& weight = 0){
+  void Unite(const T& vert1, const T& vert2, const size_t& weight = 0){
     T ancestor1 = FindSet(vert1);
     T ancestor2 = FindSet(vert2);
-    if (ancestor1 != ancestor2){
+    if (ancestor1 != ancestor2) {
       if (ranks_[ancestor1] < ranks_[ancestor2]) {
         std::swap(ancestor1, ancestor2);
       }
@@ -76,9 +74,7 @@ struct Edge {
 
   Vertex GetTarget() const { return to; }
 
-  bool operator<(const Edge& edge) {
-    return weight < edge.weight;
-  }
+  bool operator<(const Edge& edge) { return weight < edge.weight; }
 };
 
 template <typename Vertex>
@@ -101,9 +97,7 @@ class Graph {
 
   size_t GetEdgeCount() const { return edge_count_; }
 
-  std::vector<EdgeT> GetEdges() const {
-    return edges_;
-  }
+  std::vector<EdgeT> GetEdges() const { return edges_; }
 
   std::span<const EdgeT> GetNeighbors(const size_t& vertex) const {
     return std::span<const EdgeT>(adjacency_[vertex]);
@@ -116,7 +110,7 @@ class Graph {
   size_t vert_count_ = 0;
 };
 
-template<typename Graph>
+template <typename Graph>
 size_t Kruskal(const Graph& graph) {
   size_t result = 0;
   DSU dsu(graph.GetVertexCount());
@@ -145,7 +139,7 @@ void Soulution() {
 
   Graph<size_t> graph(vert_amount, edge_amount);
 
-  for (size_t i = 0; i < edge_amount; ++ i) {
+  for (size_t i = 0; i < edge_amount; ++i) {
     size_t from;
     size_t to;
     size_t weight;
@@ -156,6 +150,4 @@ void Soulution() {
   std::cout << Kruskal<Graph<size_t>>(graph) << '\n';
 }
 
-int main() {
-  Soulution();
-}
+int main() { Soulution(); }
