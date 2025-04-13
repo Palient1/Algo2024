@@ -6,22 +6,22 @@
 template <typename T = size_t>
 class DSU {
  public:
-  DSU(const size_t& n)
-      : ancestors_(n, 0),
-        ranks_(n, 0),
-        ancestor_amount_(n) {
-    for(size_t i = 0; i < n; ++i) {
+  DSU(const size_t& vert_amount)
+      : ancestors_(vert_amount, 0),
+        ranks_(vert_amount, 0),
+        ancestor_amount_(vert_amount) {
+    for(size_t i = 0; i < vert_amount; ++i) {
       ancestors_[i] = i;
     }
   }
 
-  void AddValue(const T& u, const T& v,
-                const size_t& w = 0) {
-    Unite(u, v, w);
+  void AddValue(const T& vert1, const T& vert2,
+                const size_t& weight = 0) {
+    Unite(vert1, vert2, weight);
   }
 
-  bool AreSame(const T& u, const T& v){
-    return FindSet(u) == FindSet(v);
+  bool AreSame(const T& vert1, const T& vert2){
+    return FindSet(vert1) == FindSet(vert2);
   }
 
   size_t GetAncestorAmount() const {
@@ -36,10 +36,10 @@ class DSU {
     return ancestors_[elem];
   }
 
-  void Unite(const T& u, const T& v,
-             const size_t& w = 0){
-    T ancestor1 = FindSet(u);
-    T ancestor2 = FindSet(v);
+  void Unite(const T& vert1, const T& vert2,
+             const size_t& weight = 0){
+    T ancestor1 = FindSet(vert1);
+    T ancestor2 = FindSet(vert2);
     if (ancestor1 != ancestor2){
       if (ranks_[ancestor1] < ranks_[ancestor2]) {
         std::swap(ancestor1, ancestor2);
@@ -139,13 +139,13 @@ size_t Kruskal(const Graph& graph) {
 }
 
 void Soulution() {
-  size_t N;
-  size_t M;
-  std::cin >> N >> M;
+  size_t vert_amount;
+  size_t edge_amount;
+  std::cin >> vert_amount >> edge_amount;
 
-  Graph<size_t> graph(N, M);
+  Graph<size_t> graph(vert_amount, edge_amount);
 
-  for (size_t i = 0; i < M; ++ i) {
+  for (size_t i = 0; i < edge_amount; ++ i) {
     size_t from;
     size_t to;
     size_t weight;
