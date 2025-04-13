@@ -6,20 +6,12 @@
 #include <stack>
 #include <vector>
 
-enum Colors {
-  White,
-  Gray,
-  Black
-};
+enum Colors { White, Gray, Black };
 
 template <typename Vertex>
 class Edge {
-  Vertex GetStart() const {
-    return data_.first;
-  }
-  Vertex GetTarget() const {
-    return data_.second;
-  }
+  Vertex GetStart() const { return data_.first; }
+  Vertex GetTarget() const { return data_.second; }
 
  private:
   std::pair<Vertex, Vertex> data_;
