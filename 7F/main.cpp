@@ -88,7 +88,12 @@ class DepthDFSVisitor : public AbstractDFSVisitor<Graph> {
     ++current_depth_;
   }
 
-  void FinishVertex(const Graph::VertexT&) final { --current_depth_; }
+  void FinishVertex(const Graph::VertexT& vertex) final {
+    if (GetDepth(vertex) == static_cast<size_t>(-1)) {
+      return;
+    }
+    --current_depth_;
+  }
 
   void ExamineEdge(const Graph::EdgeT& edge) final {
     parents_[edge.GetTarget()] = edge.GetStart();
