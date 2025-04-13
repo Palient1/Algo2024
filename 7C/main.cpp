@@ -15,8 +15,8 @@ class DSU {
     }
   }
 
-  void AddValue(const T& vert1, const T& vert2, const size_t& weight = 0) {
-    Unite(vert1, vert2, weight);
+  void AddValue(const T& vert1, const T& vert2) {
+    Unite(vert1, vert2);
   }
 
   bool AreSame(const T& vert1, const T& vert2) {
@@ -33,7 +33,7 @@ class DSU {
     return ancestors_[elem];
   }
 
-  void Unite(const T& vert1, const T& vert2, const size_t& weight = 0) {
+  void Unite(const T& vert1, const T& vert2) {
     T ancestor1 = FindSet(vert1);
     T ancestor2 = FindSet(vert2);
     if (ancestor1 != ancestor2) {
