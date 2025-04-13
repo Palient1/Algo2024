@@ -23,9 +23,7 @@ class DSU {
     return FindSet(vert1) == FindSet(vert2);
   }
 
-  size_t GetAncestorAmount() const {
-    return ancestor_amount_;
-  }
+  size_t GetAncestorAmount() const { return ancestor_amount_; }
 
  private:
   T FindSet(const T& elem) {
@@ -35,7 +33,7 @@ class DSU {
     return ancestors_[elem];
   }
 
-  void Unite(const T& vert1, const T& vert2, const size_t& weight = 0){
+  void Unite(const T& vert1, const T& vert2, const size_t& weight = 0) {
     T ancestor1 = FindSet(vert1);
     T ancestor2 = FindSet(vert2);
     if (ancestor1 != ancestor2) {
