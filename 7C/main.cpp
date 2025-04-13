@@ -15,9 +15,7 @@ class DSU {
     }
   }
 
-  void AddValue(const T& vert1, const T& vert2) {
-    Unite(vert1, vert2);
-  }
+  void AddValue(const T& vert1, const T& vert2) { Unite(vert1, vert2); }
 
   bool AreSame(const T& vert1, const T& vert2) {
     return FindSet(vert1) == FindSet(vert2);
