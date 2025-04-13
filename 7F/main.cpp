@@ -87,7 +87,7 @@ class DepthDFSVisitor : public AbstractDFSVisitor<Graph> {
   void DiscoverVertex(const Graph::VertexT& vertex) final {
     BaseClass::colors_[vertex] = Black;
     depths_[vertex] = current_depth_;
-    max_depth = std::max(max_depth, current_depth_);
+    max_depth_ = std::max(max_depth_, current_depth_);
     ++current_depth_;
   }
 
@@ -114,7 +114,7 @@ class DepthDFSVisitor : public AbstractDFSVisitor<Graph> {
   }
 
   size_t GetMaxDepth() const {
-    return max_depth;
+    return max_depth_;
   }
 
   size_t GetParent(const Graph::VertexT& vertex) {
@@ -132,7 +132,7 @@ class DepthDFSVisitor : public AbstractDFSVisitor<Graph> {
   std::unordered_map<typename Graph::VertexT, size_t> depths_;
   std::unordered_map<typename Graph::VertexT, size_t> parents_;
   size_t current_depth_ = 0;
-  size_t max_depth = 0;
+  size_t max_depth_ = 0;
 };
 
 
@@ -144,12 +144,12 @@ class LCA {
       const size_t& max_depth)
       : dp_(parents.size(), std::vector<size_t>(std::__lg(max_depth) + 1)) {
     for (size_t i = 0; i < std::__lg(max_depth) + 1; ++i) {
-      for (size_t v = 0; v < graph.GetVertexCount(); ++v) {
+      for (size_t vert = 0; vert < graph.GetVertexCount(); ++vert) {
         if (i == 0) {
-          dp_[v][i] = parents[v];
+          dp_[vert][i] = parents[vert];
           continue;
         }
-        dp_[v][i] = dp_[dp_[v][i - 1]][i - 1];
+        dp_[vert][i] = dp_[dp_[vert][i - 1]][i - 1];
       }
     }
   }
@@ -169,7 +169,7 @@ class LCA {
 
     if (delta != 0) {
       for (size_t i = 0; i < static_cast<size_t>(std::__lg(delta)) + 1; ++i) {
-        if (delta & 1 << i) {
+        if ((delta & 1 << i) != 0u) {
           vertex2 = dp_[vertex2][i];
         }
       }
