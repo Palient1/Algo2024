@@ -14,15 +14,10 @@ enum Colors { White, Gray, Black };
 
 template <class Vertex>
 struct Edge {
-  Edge(const Vertex& from, const Vertex& to) :
-      vertices_(from, to) {}
+  Edge(const Vertex& from, const Vertex& to) : vertices_(from, to) {}
 
-  const Vertex& GetStart() const {
-    return vertices_.first;
-  }
-  const Vertex& GetTarget() const {
-    return vertices_.second;
-  }
+  const Vertex& GetStart() const { return vertices_.first; }
+  const Vertex& GetTarget() const { return vertices_.second; }
  private:
   std::pair<Vertex, Vertex> vertices_;
 };
@@ -56,7 +51,8 @@ class Graph {
 };
 
 template <class Graph, class Visitor>
-void DFS(Graph& graph, const typename Graph::VertexT& vertex, Visitor& visitor) {
+void DFS(Graph& graph, const typename Graph::VertexT& vertex,
+         Visitor& visitor) {
   visitor.DiscoverVertex(vertex);
   for (const auto& edge : graph.GetNeighbors(vertex)) {
     const auto& neighbour = edge.GetTarget();
@@ -91,9 +87,7 @@ class DepthDFSVisitor : public AbstractDFSVisitor<Graph> {
     ++current_depth_;
   }
 
-  void FinishVertex(const Graph::VertexT& vertex) final {
-    --current_depth_;
-  }
+  void FinishVertex(const Graph::VertexT& vertex) final { --current_depth_; }
 
   void ExamineEdge(const Graph::EdgeT& edge) final {
     parents_[edge.GetTarget()] = edge.GetStart();
@@ -108,14 +102,12 @@ class DepthDFSVisitor : public AbstractDFSVisitor<Graph> {
 
   size_t GetDepth(const Graph::VertexT& vertex) {
     if (depths_.contains(vertex)) {
-      return  depths_[vertex];
+      return depths_[vertex];
     }
     return 0;
   }
 
-  size_t GetMaxDepth() const {
-    return max_depth_;
-  }
+  size_t GetMaxDepth() const { return max_depth_; }
 
   size_t GetParent(const Graph::VertexT& vertex) {
     if (parents_.contains(vertex)) {
@@ -135,12 +127,10 @@ class DepthDFSVisitor : public AbstractDFSVisitor<Graph> {
   size_t max_depth_ = 0;
 };
 
-
 template <class Graph>
 class LCA {
  public:
-  LCA(const Graph& graph,
-      const std::vector<typename Graph::VertexT>& parents,
+  LCA(const Graph& graph, const std::vector<typename Graph::VertexT>& parents,
       const size_t& max_depth)
       : dp_(parents.size(), std::vector<size_t>(std::__lg(max_depth) + 1)) {
     for (size_t i = 0; i < std::__lg(max_depth) + 1; ++i) {
@@ -154,8 +144,7 @@ class LCA {
     }
   }
 
-  size_t GetDist(const Graph::VertexT& from,
-                 const Graph::VertexT& to,
+  size_t GetDist(const Graph::VertexT& from, const Graph::VertexT& to,
                  const std::vector<typename Graph::VertexT>& depth,
                  const size_t& max_depth) {
     typename Graph::VertexT vertex1 = from;
@@ -228,10 +217,9 @@ void Solution() {
     size_t from;
     size_t to;
     std::cin >> from >> to;
-    std::cout << lca.GetDist(from - 1, to - 1, depth,visitor.GetMaxDepth()) << '\n';
+    std::cout << lca.GetDist(from - 1, to - 1, depth, visitor.GetMaxDepth())
+              << '\n';
   }
 }
 
-int main() {
-  Solution();
-}
+int main() { Solution(); }
