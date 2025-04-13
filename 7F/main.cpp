@@ -169,7 +169,7 @@ class LCA {
 
     if (delta != 0) {
       for (size_t i = 0; i < static_cast<size_t>(std::__lg(delta)) + 1; ++i) {
-        if ((delta & 1 << i) != 0u) {
+        if ((delta & 1 << i) != 0U) {
           vertex2 = dp_[vertex2][i];
         }
       }
