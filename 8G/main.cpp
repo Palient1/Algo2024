@@ -3,7 +3,7 @@
 #include <iostream>
 #include <vector>
 
-//https://algorithmica.org/ru/matching
+// https://algorithmica.org/ru/matching
 
 class Matching {
  private:
@@ -11,7 +11,8 @@ class Matching {
   int64_t r_amount_;
   std::vector<std::vector<int64_t>> adj_;
 
-  // Для каждой вершины R лежит сосед из L из паросочетания. Если такого нет, то -1.
+  // Для каждой вершины R лежит сосед из L из паросочетания. Если такого нет, то
+  // -1.
   std::vector<int64_t> cur_match_;
 
   bool DFS(const int64_t& second, std::vector<bool>& used) {
