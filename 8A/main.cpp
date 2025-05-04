@@ -22,8 +22,8 @@ class Graph {
     adjacency_[to].emplace_back(to, from, 0); // Обратное ребро
   }
 
-  std::vector<Edge>& GetEdges(const size_t& v) {
-    return adjacency_[v];
+  std::vector<Edge>& GetEdges(const size_t& vertex) {
+    return adjacency_[vertex];
   }
 
   size_t GetVertexCount() const {
@@ -34,16 +34,13 @@ class Graph {
   std::vector<std::vector<Edge>> adjacency_;
 };
 
-bool DFS(
-    Graph& graph,
-    const size_t& current,
-    const size_t& finish,
-    std::vector<bool>& visited,
-    std::vector<size_t>& parent,
-    int64_t& min_flow
-) {
+bool DFS(Graph& graph,
+         const size_t& current,
+         std::vector<bool>& visited,
+         std::vector<size_t>& parent,
+         int64_t& min_flow) {
   visited[current] = true;
-  if (current == finish) {
+  if (current == graph.GetVertexCount() - 1) {
     return true;
   }
 
@@ -52,7 +49,7 @@ bool DFS(
       parent[edge.to] = current;
       int64_t residual = edge.capacity - edge.flow;
       int64_t new_min = std::min(min_flow, residual);
-      if (DFS(graph, edge.to, finish, visited, parent, new_min)) {
+      if (DFS(graph, edge.to, visited, parent, new_min)) {
         min_flow = new_min;
         return true;
       }
@@ -77,15 +74,15 @@ int64_t FordFulkerson(Graph& graph, const size_t& start, const size_t& finish) {
 
     max_flow += min_flow;
 
-    for (size_t v = finish; v != start; v = parent[v]) {
-      size_t u = parent[v];
+    for (size_t vertex = finish; vertex != start; vertex = parent[vertex]) {
+      size_t u = parent[vertex];
       for (Edge& edge : graph.GetEdges(u)) {
-        if (edge.to == v) {
+        if (edge.to == vertex) {
           edge.flow += min_flow;
           break;
         }
       }
-      for (Edge& edge : graph.GetEdges(v)) {
+      for (Edge& edge : graph.GetEdges(vertex)) {
         if (edge.to == u) {
           edge.flow -= min_flow;
           break;
@@ -97,16 +94,18 @@ int64_t FordFulkerson(Graph& graph, const size_t& start, const size_t& finish) {
 }
 
 int main() {
-  size_t n, m;
-  std::cin >> n >> m;
-  Graph graph(n);
+  size_t vertex_amount;
+  size_t edge_amount;
+  std::cin >> vertex_amount >> edge_amount;
+  Graph graph(vertex_amount);
 
-  for (size_t i = 0; i < m; ++i) {
-    size_t from, to;
+  for (size_t i = 0; i < edge_amount; ++i) {
+    size_t from;
+    size_t to;
     int64_t capacity;
     std::cin >> from >> to >> capacity;
     graph.AddEdge(from - 1, to - 1, capacity);
   }
 
-  std::cout << FordFulkerson(graph, 0, n - 1) << "\n";
+  std::cout << FordFulkerson(graph, 0, vertex_amount - 1) << "\n";
 }
