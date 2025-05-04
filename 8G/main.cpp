@@ -17,7 +17,9 @@ class Matching {
   bool DFS(const int64_t& second, std::vector<bool>& used) {
     // first from R, second from L
 
-    if (used[second]) return false;
+    if (used[second]) {
+      return false;
+    }
 
     used[second] = true;
     for (int64_t first : adj_[second]) {
@@ -72,7 +74,9 @@ int main() {
     int64_t second;
     while (true) {
       std::cin >> second;
-      if (second == 0) break;
+      if (second == 0) {
+        break;
+      }
       matching.AddEdge(first, second - 1);
     }
   }
