@@ -1,7 +1,7 @@
-#include <iostream>
-#include <vector>
-#include <limits>
 #include <algorithm>
+#include <iostream>
+#include <limits>
+#include <vector>
 
 struct Edge {
   size_t from;
@@ -19,26 +19,21 @@ class Graph {
 
   void AddEdge(const size_t& from, const size_t& to, int64_t capacity) {
     adjacency_[from].emplace_back(from, to, capacity);
-    adjacency_[to].emplace_back(to, from, 0); // Обратное ребро
+    adjacency_[to].emplace_back(to, from, 0);  // Обратное ребро
   }
 
   std::vector<Edge>& GetEdges(const size_t& vertex) {
     return adjacency_[vertex];
   }
 
-  size_t GetVertexCount() const {
-    return adjacency_.size();
-  }
+  size_t GetVertexCount() const { return adjacency_.size(); }
 
  private:
   std::vector<std::vector<Edge>> adjacency_;
 };
 
-bool DFS(Graph& graph,
-         const size_t& current,
-         std::vector<bool>& visited,
-         std::vector<size_t>& parent,
-         int64_t& min_flow) {
+bool DFS(Graph& graph, const size_t& current, std::vector<bool>& visited,
+         std::vector<size_t>& parent, int64_t& min_flow) {
   visited[current] = true;
   if (current == graph.GetVertexCount() - 1) {
     return true;
