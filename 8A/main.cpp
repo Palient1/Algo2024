@@ -68,22 +68,22 @@ int64_t FordFulkerson(Graph& graph, const size_t& start, const size_t& finish) {
     std::fill(visited.begin(), visited.end(), false);
     int64_t min_flow = std::numeric_limits<int64_t>::max();
 
-    if (!DFS(graph, start, finish, visited, parent, min_flow)) {
+    if (!DFS(graph, start, visited, parent, min_flow)) {
       break;
     }
 
     max_flow += min_flow;
 
     for (size_t vertex = finish; vertex != start; vertex = parent[vertex]) {
-      size_t u = parent[vertex];
-      for (Edge& edge : graph.GetEdges(u)) {
+      size_t cur_parent = parent[vertex];
+      for (Edge& edge : graph.GetEdges(cur_parent)) {
         if (edge.to == vertex) {
           edge.flow += min_flow;
           break;
         }
       }
       for (Edge& edge : graph.GetEdges(vertex)) {
-        if (edge.to == u) {
+        if (edge.to == cur_parent) {
           edge.flow -= min_flow;
           break;
         }
