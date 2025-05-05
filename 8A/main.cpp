@@ -43,15 +43,6 @@ struct Edge : public AbstractEdge<Vertex> {
   int64_t flow_ = 0;
 };
 
-struct Weight {
- public:
-  Weight(const int64_t& cap) : capacity_(cap), flow_(0) {}
-
- private:
-  int64_t capacity_;
-  int64_t flow_;
-};
-
 template <typename Vertex>
 struct StackType {
  private:
