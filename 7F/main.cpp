@@ -23,8 +23,7 @@ struct Edge {
   std::pair<Vertex, Vertex> vertices_;
 };
 
-template <typename Vertex = size_t,
-          template <typename> typename Edge = Edge>
+template <typename Vertex = size_t, template <typename> typename Edge = Edge>
 class Graph {
  public:
   using VertexT = Vertex;
