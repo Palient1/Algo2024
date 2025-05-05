@@ -6,7 +6,7 @@
 
 const size_t kINF = 2009000999;
 
-template <typename Vertex, typename Weight = size_t>
+template <typename Vertex = size_t, typename Weight = size_t>
 struct Edge {
   Vertex from;
   Vertex to;
@@ -15,10 +15,10 @@ struct Edge {
   Edge(const Vertex& from, const Vertex& to, const Weight& weight)
       : from(from), to(to), weight(weight) {}
 
-  size_t GetWeight() const { return weight; }
+  Weight GetWeight() const { return weight; }
 };
 
-template <typename Vertex = int64_t, template <typename, typename> typename Edge = Edge,
+template <typename Vertex = size_t, template <typename, typename> typename Edge = Edge,
     typename Weight = size_t>
 class AbstractGraph {
  public:
@@ -31,7 +31,7 @@ class AbstractGraph {
   virtual std::span<const EdgeT> GetNeighbors(const size_t&) const = 0;
 };
 
-template <typename Vertex = int64_t,
+template <typename Vertex = size_t,
     template <typename, typename> typename Edge = Edge,
     typename Weight = size_t>
 class Graph : public AbstractGraph<Vertex, Edge> {
@@ -53,7 +53,7 @@ class Graph : public AbstractGraph<Vertex, Edge> {
 
   size_t GetEdgeCount() const override { return edge_count_; }
 
-  std::span<const EdgeT> GetNeighbors(const VertexT& vertex) const {
+  std::span<const EdgeT> GetNeighbors(const VertexT& vertex) const override {
     return std::span<const EdgeT>(adjacency_[vertex]);
   }
 
@@ -69,7 +69,7 @@ class AbstractVisitor {
   virtual void SetStart(const size_t&) = 0;
 };
 
-template <typename Vertex>
+template <typename Vertex = size_t>
 class DijkstraVisitor : public AbstractVisitor {
  public:
   explicit DijkstraVisitor(const size_t& vertex_count)
