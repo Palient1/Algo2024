@@ -1,8 +1,8 @@
 #include <algorithm>
 #include <cstdint>
 #include <iostream>
-#include <vector>
 #include <map>
+#include <vector>
 
 // https://algorithmica.org/ru/matching
 
