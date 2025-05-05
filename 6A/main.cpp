@@ -18,25 +18,42 @@ struct Edge {
   size_t GetWeight() const { return weight; }
 };
 
-template <typename Vertex>
-class Graph {
+template <typename Vertex = int64_t, template <typename, typename> typename Edge = Edge,
+    typename Weight = size_t>
+class AbstractGraph {
  public:
   using VertexT = Vertex;
-  using EdgeT = Edge<VertexT>;
+  using EdgeT = Edge<VertexT, Weight>;
 
-  Graph(const size_t& vertices) : adjacency_(vertices), vert_count_(vertices) {}
+  virtual ~AbstractGraph() = default;
+  virtual size_t GetVertexCount() const = 0;
+  virtual size_t GetEdgeCount() const = 0;
+  virtual std::span<const EdgeT> GetNeighbors(const size_t&) const = 0;
+};
 
-  void AddEdge(const Vertex& from, const Vertex& to, const size_t& weight) {
+template <typename Vertex = int64_t,
+    template <typename, typename> typename Edge = Edge,
+    typename Weight = size_t>
+class Graph : public AbstractGraph<Vertex, Edge> {
+ public:
+  using VertexT = typename AbstractGraph<Vertex, Edge, Weight>::VertexT;
+  using EdgeT = typename AbstractGraph<Vertex, Edge, Weight>::EdgeT;
+  using WeightT = Weight;
+
+  Graph() = default;
+  explicit Graph(const size_t& vert_amount) : vert_count_(vert_amount) {}
+
+  void AddEdge(const VertexT& from, const VertexT& to, const WeightT& weight) {
     adjacency_[from].emplace_back(from, to, weight);
     adjacency_[to].emplace_back(to, from, weight);
     ++edge_count_;
   }
 
-  size_t GetVertexCount() const { return vert_count_; }
+  size_t GetVertexCount() const override { return vert_count_; }
 
-  size_t GetEdgeCount() const { return edge_count_; }
+  size_t GetEdgeCount() const override { return edge_count_; }
 
-  std::span<const EdgeT> GetNeighbors(const size_t& vertex) const {
+  std::span<const EdgeT> GetNeighbors(const VertexT& vertex) const {
     return std::span<const EdgeT>(adjacency_[vertex]);
   }
 
