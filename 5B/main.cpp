@@ -17,7 +17,7 @@ class Edge {
   std::pair<Vertex, Vertex> data_;
 };
 
-template <typename Vertex>
+template <typename Vertex = int64_t, template <typename> typename Edge = Edge>
 class AbstractGraph {
  public:
   using VertexT = Vertex;
@@ -29,17 +29,16 @@ class AbstractGraph {
   virtual std::span<const Vertex> GetNeighbors(const Vertex&) const = 0;
 };
 
-template <typename Vertex>
-class Graph : public AbstractGraph<Vertex> {
-  std::map<Vertex, std::vector<Vertex>> adjacency_;
-  size_t edge_count_ = 0;
-  size_t vert_count_ = 0;
-
+template <typename Vertex = int64_t, template <typename> typename Edge = Edge>
+class Graph : public AbstractGraph<Vertex, Edge> {
  public:
+  using VertexT = typename AbstractGraph<Vertex, Edge>::VertexT;
+  using EdgeT = typename AbstractGraph<Vertex, Edge>::EdgeT;
+
   Graph() = default;
   explicit Graph(const size_t& vert_amount) : vert_count_(vert_amount) {}
 
-  void AddNeighbour(const Vertex& v1, const Vertex& v2) {
+  void AddNeighbour(const VertexT& v1, const VertexT& v2) {
     adjacency_[v1].push_back(v2);
     adjacency_[v2].push_back(v1);
     ++edge_count_;
@@ -49,11 +48,16 @@ class Graph : public AbstractGraph<Vertex> {
 
   size_t GetEdgeCount() const override { return edge_count_; }
 
-  std::span<const Vertex> GetNeighbors(const Vertex& vertex) const override {
-    static std::vector<Vertex> empty;
+  std::span<const VertexT> GetNeighbors(const VertexT& vertex) const override {
+    static std::vector<VertexT> empty;
     auto it = adjacency_.find(vertex);
     return it != adjacency_.end() ? std::span(it->second) : std::span(empty);
   }
+
+ private:
+  std::map<VertexT, std::vector<VertexT>> adjacency_;
+  size_t edge_count_ = 0;
+  size_t vert_count_ = 0;
 };
 
 template <typename Vertex>
@@ -159,7 +163,7 @@ void Output(const std::vector<std::vector<int64_t>>& result) {
 }
 
 int main() {
-  Graph<int64_t> graph;
+  Graph graph;
   Input(graph);
 
   std::vector<std::vector<int64_t>> result = Solution(graph);
