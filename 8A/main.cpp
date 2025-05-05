@@ -59,8 +59,8 @@ struct StackType {
   std::pair<Vertex, int64_t> data_;
 
  public:
-  StackType(const Vertex& vert, const int64_t flow)
-      : data_(vert, flow) {}
+  StackType(const Vertex& vert, const int64_t kFlow)
+      : data_(vert, kFlow) {}
 
   Vertex& GetVertex() { return data_.first; }
   Vertex GetVertex() const { return data_.first; }
