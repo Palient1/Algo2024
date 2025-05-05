@@ -74,8 +74,8 @@ struct Edge {
 };
 
 template <typename Vertex = size_t,
-    template <typename, typename> typename Edge = Edge,
-    typename Weight = size_t>
+          template <typename, typename> typename Edge = Edge,
+          typename Weight = size_t>
 class Graph {
  public:
   using VertexT = Vertex;
