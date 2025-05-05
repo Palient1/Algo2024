@@ -53,7 +53,7 @@ class DSU {
   size_t ancestor_amount_;
 };
 
-template <typename Vertex, typename Weight = size_t>
+template <typename Vertex = size_t, typename Weight = size_t>
 struct Edge {
   Vertex from;
   Vertex to;
@@ -73,16 +73,19 @@ struct Edge {
   bool operator<(const Edge& edge) { return weight < edge.weight; }
 };
 
-template <typename Vertex>
+template <typename Vertex = size_t,
+    template <typename, typename> typename Edge = Edge,
+    typename Weight = size_t>
 class Graph {
  public:
   using VertexT = Vertex;
-  using EdgeT = Edge<Vertex>;
+  using EdgeT = Edge<Vertex, Weight>;
+  using WeightT = Weight;
 
   Graph(const size_t& vertices, const size_t& edges)
       : edges_(edges), adjacency_(vertices), vert_count_(vertices) {}
 
-  void AddEdge(const Vertex& from, const Vertex& to, const size_t& weight) {
+  void AddEdge(const VertexT& from, const VertexT& to, const WeightT& weight) {
     adjacency_[from - 1].emplace_back(from - 1, to - 1, weight);
     adjacency_[to - 1].emplace_back(to - 1, from - 1, weight);
     edges_[edge_count_] = {from - 1, to - 1, weight};
@@ -107,8 +110,8 @@ class Graph {
 };
 
 template <typename Graph>
-size_t Kruskal(const Graph& graph) {
-  size_t result = 0;
+typename Graph::WeightT Kruskal(const Graph& graph) {
+  typename Graph::WeightT result = 0;
   DSU dsu(graph.GetVertexCount());
 
   std::vector<typename Graph::EdgeT> edges = graph.GetEdges();
