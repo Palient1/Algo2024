@@ -12,7 +12,7 @@
 
 enum Colors { White, Gray, Black };
 
-template <class Vertex>
+template <class Vertex = size_t>
 struct Edge {
   Edge(const Vertex& from, const Vertex& to) : vertices_(from, to) {}
 
@@ -23,7 +23,8 @@ struct Edge {
   std::pair<Vertex, Vertex> vertices_;
 };
 
-template <typename Vertex>
+template <typename Vertex = size_t,
+          template <typename> typename Edge = Edge>
 class Graph {
  public:
   using VertexT = Vertex;
@@ -31,7 +32,7 @@ class Graph {
 
   Graph(const size_t& vertices) : adjacency_(vertices), vert_count_(vertices) {}
 
-  void AddEdge(const Vertex& from, const Vertex& to) {
+  void AddEdge(const VertexT& from, const VertexT& to) {
     adjacency_[from].emplace_back(from, to);
     adjacency_[to].emplace_back(to, from);
     ++edge_count_;
@@ -195,7 +196,7 @@ void Solution() {
   size_t vert_amount;
   std::cin >> vert_amount;
 
-  Graph<size_t> graph(vert_amount);
+  Graph graph(vert_amount);
 
   for (size_t i = 0; i < vert_amount - 1; ++i) {
     size_t first;
