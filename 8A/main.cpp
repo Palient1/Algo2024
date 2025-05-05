@@ -1,9 +1,9 @@
 #include <algorithm>
 #include <iostream>
 #include <limits>
-#include <vector>
-#include <stack>
 #include <map>
+#include <stack>
+#include <vector>
 
 const int64_t kInf = std::numeric_limits<int64_t>::max();
 
@@ -12,11 +12,10 @@ enum Colors { White, Gray, Black };
 template <typename Vertex = size_t>
 struct AbstractEdge {
  public:
-  AbstractEdge(const Vertex& from, const Vertex& to)
-      : from_(from), to_(to) {}
+  AbstractEdge(const Vertex& from, const Vertex& to) : from_(from), to_(to) {}
 
   Vertex& GetStart() { return from_; }
-  Vertex GetStart() const { return  from_; }
+  Vertex GetStart() const { return from_; }
 
   Vertex& GetTarget() { return to_; }
   Vertex GetTarget() const { return to_; }
@@ -59,8 +58,7 @@ struct StackType {
   std::pair<Vertex, int64_t> data_;
 
  public:
-  StackType(const Vertex& vert, const int64_t kFlow)
-      : data_(vert, kFlow) {}
+  StackType(const Vertex& vert, const int64_t kFlow) : data_(vert, kFlow) {}
 
   Vertex& GetVertex() { return data_.first; }
   Vertex GetVertex() const { return data_.first; }
@@ -69,7 +67,8 @@ struct StackType {
   int64_t& GetMinFlow() { return data_.second; }
 };
 
-template <typename Vertex = size_t, template <typename> typename Edge = AbstractEdge>
+template <typename Vertex = size_t,
+          template <typename> typename Edge = AbstractEdge>
 class Graph {
  public:
   using VertexT = Vertex;
@@ -101,13 +100,11 @@ class Network : public Graph<Vertex, Edge> {
 
   Network(const size_t& vertex_count) : BaseClass(vertex_count) {}
 
-  void AddEdge(const VertexT& from, const VertexT& to,
-               const int64_t& cap) {
+  void AddEdge(const VertexT& from, const VertexT& to, const int64_t& cap) {
     this->adjacency_[from].emplace_back(from, to, cap);
     this->adjacency_[to].emplace_back(to, from, 0);
   }
 };
-
 
 template <typename Vertex = size_t, template <typename> typename Edge = Edge>
 class AbstractVisitor {
@@ -121,7 +118,8 @@ class AbstractVisitor {
   virtual void InitializeStack(std::stack<StackT>&, const VertexT&) const = 0;
   virtual void DiscoverVertex(const StackT& vertex) = 0;
   virtual void ExamineEdge(const EdgeT&) = 0;
-  virtual void UpdateStack(std::stack<StackT>& stack, const VertexT& vertex) const = 0;
+  virtual void UpdateStack(std::stack<StackT>& stack,
+                           const VertexT& vertex) const = 0;
   virtual bool WhileCondition(const std::stack<StackT>& stack) const = 0;
   virtual bool EdgeCondition(const EdgeT&) const = 0;
 };
@@ -142,7 +140,8 @@ class Visitor : public AbstractVisitor<Vertex> {
 
   Visitor(const size_t& vertex_amount) : vertex_amount_(vertex_amount) {}
 
-  void InitializeStack(std::stack<StackT>& stack, const VertexT& start) const override {
+  void InitializeStack(std::stack<StackT>& stack,
+                       const VertexT& start) const override {
     stack.push(StackT(start, std::numeric_limits<int64_t>::max()));
   }
 
@@ -160,7 +159,8 @@ class Visitor : public AbstractVisitor<Vertex> {
     parents_[edge.GetTarget()] = edge.GetStart();
   }
 
-  void UpdateStack(std::stack<StackT>& stack, const VertexT& vertex) const override {
+  void UpdateStack(std::stack<StackT>& stack,
+                   const VertexT& vertex) const override {
     stack.push({vertex, min_flow_});
   }
 
@@ -169,8 +169,8 @@ class Visitor : public AbstractVisitor<Vertex> {
   }
 
   bool EdgeCondition(const EdgeT& edge) const override {
-    return !IsVisited(edge.GetTarget()) && edge.GetFlow() < edge.GetCapacity()
-           && !path_exists_;
+    return !IsVisited(edge.GetTarget()) &&
+           edge.GetFlow() < edge.GetCapacity() && !path_exists_;
   }
 
   bool IsVisited(const VertexT& vertex) const override {
@@ -181,9 +181,7 @@ class Visitor : public AbstractVisitor<Vertex> {
 
   int64_t GetMinPathFlow() const { return min_flow_; }
 
-  Vertex GetParent(const Vertex& vert) {
-    return parents_[vert];
-  }
+  Vertex GetParent(const Vertex& vert) { return parents_[vert]; }
 };
 
 template <typename Network, typename Visitor>
@@ -199,7 +197,8 @@ void DFS(Network& network, const typename Network::VertexT& start,
     if (!visitor.IsVisited(current.GetVertex())) {
       visitor.DiscoverVertex(current);
 
-      for (const typename Network::EdgeT& edge : network.GetEdges(current.GetVertex())) {
+      for (const typename Network::EdgeT& edge :
+           network.GetEdges(current.GetVertex())) {
         if (visitor.EdgeCondition(edge)) {
           visitor.ExamineEdge(edge);
           visitor.UpdateStack(stack, edge.GetTarget());
@@ -225,7 +224,8 @@ int64_t FordFulkerson(Network& network, const typename Network::VertexT& start,
 
     max_flow += visitor.GetMinPathFlow();
 
-    for (typename Network::VertexT vertex = finish; vertex != start; vertex = visitor.GetParent(vertex)) {
+    for (typename Network::VertexT vertex = finish; vertex != start;
+         vertex = visitor.GetParent(vertex)) {
       typename Network::VertexT cur_parent = visitor.GetParent(vertex);
       for (typename Network::EdgeT& edge : network.GetEdges(cur_parent)) {
         if (edge.GetTarget() == vertex) {
