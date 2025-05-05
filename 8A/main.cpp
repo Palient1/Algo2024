@@ -5,7 +5,7 @@
 #include <stack>
 #include <map>
 
-const int64_t KInf = std::numeric_limits<int64_t>::max();
+const int64_t kInf = std::numeric_limits<int64_t>::max();
 
 enum Colors { White, Gray, Black };
 
@@ -46,11 +46,11 @@ struct Edge : public AbstractEdge<Vertex> {
 
 struct Weight {
  public:
-  Weight(const int64_t& cap) : capacity(cap) {}
+  Weight(const int64_t& cap) : capacity_(cap), flow_(0) {}
 
  private:
-  int64_t capacity;
-  int64_t flow = 0;
+  int64_t capacity_;
+  int64_t flow_;
 };
 
 template <typename Vertex>
@@ -133,7 +133,7 @@ class Visitor : public AbstractVisitor<Vertex> {
   std::map<Vertex, Vertex> parents_;
   bool path_exists_ = false;
   size_t vertex_amount_ = 0;
-  int64_t min_flow_ = KInf;
+  int64_t min_flow_ = kInf;
 
  public:
   using VertexT = Vertex;
