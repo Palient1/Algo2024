@@ -18,8 +18,9 @@ struct Edge {
   Weight GetWeight() const { return weight; }
 };
 
-template <typename Vertex = size_t, template <typename, typename> typename Edge = Edge,
-    typename Weight = size_t>
+template <typename Vertex = size_t,
+          template <typename, typename> typename Edge = Edge,
+          typename Weight = size_t>
 class AbstractGraph {
  public:
   using VertexT = Vertex;
@@ -32,8 +33,8 @@ class AbstractGraph {
 };
 
 template <typename Vertex = size_t,
-    template <typename, typename> typename Edge = Edge,
-    typename Weight = size_t>
+          template <typename, typename> typename Edge = Edge,
+          typename Weight = size_t>
 class Graph : public AbstractGraph<Vertex, Edge> {
  public:
   using VertexT = typename AbstractGraph<Vertex, Edge, Weight>::VertexT;
